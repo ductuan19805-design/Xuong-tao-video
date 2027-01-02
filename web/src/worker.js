@@ -14,11 +14,11 @@ import SUA_CANH from './sua_canh.html';     // bảng sửa từng cảnh
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
 
 const WF = 'render.yml';
-const KC_WF = 'ke-chuyen.yml';        // phim người que (kênh Chuyện du học)
+const KC_WF = 'ke-chuyen.yml';        // phim người que (kể chuyện đa thể loại)
 const PH_WF = 'phim-hay.yml';         // phim hoạt hình 2D, máy dựng ở kho kenhgt247/Phim-hay
 const AM_WF = 'anime.yml';            // phim anime vẽ bằng code, máy dựng ở anime/
 const MX_WF = 'mo-xe.yml';            // video "Mổ xẻ 3D" (bung linh kiện), máy dựng ở mo_xe/
-const DT_WF = 'doi-that.yml';         // phim "Đời thật" (du học, xã hội), máy dựng ở phim_bo/
+const DT_WF = 'doi-that.yml';         // phim "Đời thật" (drama, bí ẩn, phá án), máy dựng ở phim_bo/
 const KT_WF = 'kich-tinh.yml';        // phim kịch tính (tổng tài, thần y, xuyên không), máy dựng ở tong_tai/
 const enc = new TextEncoder();
 
@@ -319,7 +319,7 @@ async function dvNghe(req, env) {
   }
   return err(hetLuot(loi) || 'AI chưa nghe được đoạn này: ' + loi, 502);
 }
-const DV_LENH = cau => `Bạn là biên tập viên dựng video tư vấn du học Đài Loan và Hàn Quốc cho người Việt. Dưới đây là lời nói thật trong video, đã đánh số câu. Lời do máy chép nên có thể sai chính tả nhẹ.
+const DV_LENH = cau => `Bạn là biên tập viên dựng video ngắn tiếng Việt (kể chuyện, chia sẻ, đời sống). Dưới đây là lời nói thật trong video, đã đánh số câu. Lời do máy chép nên có thể sai chính tả nhẹ.
 Hãy đề xuất cách dựng. KHÔNG viết lại lời, KHÔNG bịa thông tin hay con số không có trong lời.
 Trả về DUY NHẤT một khối JSON:
 {"loai":"truong|thu_tuc|viec_lam|doi_song|ke_chuyen|khac","nuoc":"TW|KR|","tieu_de":"tiêu đề ngắn dưới 38 ký tự, lấy ý từ lời nói","quan_trong":[số câu quan trọng nhất, tối đa 1/4 số câu],

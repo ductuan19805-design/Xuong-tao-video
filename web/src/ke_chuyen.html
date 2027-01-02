@@ -130,15 +130,15 @@ const LM = (k, v) => L(k + (CHE === 'duhoc' ? '' : '_' + CHE), v);   // mỗi ch
 const KENH_MAC = () => localStorage.getItem('xtv_kenh') || '', GC_MAC = () => localStorage.getItem('xtv_ghichu') || 'Nhân vật và câu chuyện được hư cấu';
 const MAC = { duhoc: { kenh: KENH_MAC(), ghichu: GC_MAC(), ten: 'Chuyện ngắn dọc', y: 'Ví dụ: Nửa đêm xóm trọ mất điện, tiếng gõ cửa vang lên 3 lần nhưng ngoài hành lang không có ai…', dai: [[60, 'Khoảng 1 phút'], [90, 'Khoảng 1 phút rưỡi', 1], [180, 'Khoảng 3 phút']], kenhNhan: 'Tên kênh hiện dưới phim (có thể để trống)', bao: 'Kể chuyện ngắn khung dọc đa thể loại cho TikTok, Reels, Shorts.', khung: 'Video dựng <b>khung dọc</b> cho TikTok, Reels, Shorts.', hai: 'Làm thêm bản ngang (dựng lâu gấp đôi)' },
   yt: { kenh: KENH_MAC(), ghichu: GC_MAC(), ten: 'YouTube chuyện đời', y: 'Ví dụ: Bố bán con trâu cho con đi làm xa. Năm năm sau con về, cả làng chờ xem giàu cỡ nào, nhưng con chỉ mang về một chiếc hộp…', dai: [[180, 'Khoảng 3 phút'], [300, 'Khoảng 5 phút'], [480, 'Khoảng 8 phút'], [600, 'Khoảng 10 phút', 1], [900, 'Khoảng 15 phút']], kenhNhan: 'Tên kênh YouTube hiện dưới phim (có thể để trống)', bao: 'Kênh YouTube chuyện đời dài 3 đến 15 phút, khung ngang. Muốn làm loạt hai con chó bình luận chuyện làng thì chọn "Ở cái làng này".', khung: 'Video dựng <b>khung ngang</b> cho YouTube.', hai: 'Làm thêm bản dọc cho Shorts (dựng lâu gấp đôi)' } };
-const MAU_DOI = `TÊN: Hai đứa cùng nợ, ai được về ăn Tết?
+const MAU_DOI = `TÊN: Cùng một số vốn, hai lựa chọn
 NHẠC: nhẹ
 KIỂU: song song
-TRÁI: Nam | Du học | Xanh
-PHẢI: Tuấn | Đi làm | Cam
+TRÁI: Nam | Tiết kiệm | Xanh
+PHẢI: Tuấn | Khởi nghiệp | Cam
 
-THỜI GIAN: Ngày mới sang
-CẢNH TRÁI: Sân bay
-CẢNH PHẢI: Sân bay
+THỜI GIAN: Năm đầu tiên
+CẢNH TRÁI: Phòng khách
+CẢNH PHẢI: Phòng khách
 TÀI CHÍNH TRÁI:
 Tiết kiệm = 0
 Nợ = 200000000
@@ -148,39 +148,39 @@ Tiết kiệm = 0
 Nợ = 200000000
 [Nam: kéo vali]
 [Tuấn: kéo vali]
-Nam (cười): Đứa nào hết nợ trước bao vé máy bay nhé!
-Tuấn (cười): Một chiều hay khứ hồi?
+Nam (cười): Đứa nào trả hết nợ trước bao một chuyến về quê nhé!
+Tuấn (cười): Nhớ giữ lời đấy!
 
 THỜI GIAN: Năm thứ hai
 CẢNH TRÁI: Lớp học
-CẢNH PHẢI: Xưởng ở Đài Loan
+CẢNH PHẢI: Văn phòng
 [Nam: học bài]
 [Tuấn: làm việc]
 NỢ PHẢI: -120000000
 TIỀN PHẢI: +20000000
 HỌC TRÁI: 50%
-KỂ: Năm thứ hai, Tuấn để dành lương trả được hơn nửa khoản vay.
+KỂ: Năm thứ hai, Tuấn đi làm cật lực, trả được hơn nửa khoản vay.
 TIỀN TRÁI: +8000000
-KỂ: Tôi cũng để dành được tám triệu.
+KỂ: Tôi vừa học thêm kỹ năng vừa để dành được tám triệu.
 CHI PHÍ TRÁI: Học phí | 8000000
-KỂ: Đúng hôm ấy, trường gửi giấy báo học phí.
+KỂ: Đúng hôm ấy, đến hạn đóng tiền khóa học nâng cao.
 
 THỜI GIAN: Năm thứ tư
 CẢNH TRÁI: Ký túc xá
-CẢNH PHẢI: Xưởng ở Đài Loan
+CẢNH PHẢI: Văn phòng
 HỌC TRÁI: 100%
 NỢ PHẢI: -80000000
-KỂ: Hôm tôi tốt nghiệp, Tuấn vừa trả hết nợ.
+KỂ: Hôm tôi cầm chứng chỉ, Tuấn cũng vừa trả hết nợ.
 PHÓNG TO: TRÁI
-Nam (lo): Tao đùa vụ vé máy bay đấy nhé.
+Nam (lo): Tao đùa vụ bao vé đấy nhé.
 PHÓNG TO: PHẢI
 Tuấn (cười): Ừ, tao biết.
 PHÓNG TO: CẢ HAI
 CHI PHÍ PHẢI: Hai vé về quê | 10000000
-KỂ: Nó gửi tôi hai cái vé, ghế cạnh nhau.
+KỂ: Nó gửi tôi hai tấm vé, ghế cạnh nhau.
 SO KẾT: Sau 4 năm · Giả định
-KỂ: Tôi vẫn nợ ngân hàng, giờ nợ thêm nó một bữa cơm.
-KẾT: Hai vé về quê, | hai ghế cạnh nhau. | Bạn từng hẹn ai về Tết?
+KỂ: Tôi vẫn còn nợ ngân hàng, giờ nợ thêm nó một bữa cơm.
+KẾT: Hai vé về quê, | hai ghế cạnh nhau. | Bạn từng hẹn ai như thế chưa?
 NGUỒN: Tình huống và số liệu giả định, đơn vị VND.`;
 const HUONG_DOI = `Viết KIỂU: song song. Khai báo TRÁI và PHẢI theo mẫu. Mỗi cảnh có CẢNH TRÁI và CẢNH PHẢI, mỗi bên một người. Dùng THỜI GIAN cho từng mốc. Số tiền là VND nguyên. Mức đầu kỳ dùng TÀI CHÍNH như mẫu. TIỀN TRÁI: +5000000 cộng tiền, NỢ PHẢI: -5000000 giảm nợ riêng, không tự trừ ví. Số không dấu là đặt lại số dư. HỌC TRÁI: 50% đặt tiến độ. CHI PHÍ PHẢI: Vé xe | 200000 trừ ví. PHÓNG TO: TRÁI hoặc PHẢI để lấy riêng một người, CẢ HAI để trở lại. Lệnh đặt trước câu tương ứng. SO KẾT đặt trước lời KỂ cuối để so số dư trừ nợ, sau đó KẾT. Không gọi số dư trừ nợ là toàn bộ tài sản. Nếu dùng số liệu giả định, nêu rõ trong lời kể và NGUỒN. Không hứa thu nhập. Hai bên cùng xuất phát, khác một quyết định, kết thúc bằng chi tiết đời thường.`;
 const MAU_SK = `TÊN: Hứng hay kỷ luật
@@ -191,21 +191,21 @@ CẢNH: sân khấu | Nam, Hùng
 NHÃN: Nam = KỶ LUẬT | Hùng = HỨNG
 [Nam: đứng]
 [Hùng: cười]
-KỂ: Hai đứa cùng sang Đài Loan, cùng một ước mơ.
-Hùng (cười): Hôm nào có hứng, tao học cả đêm.
-Nam: Tao thì ngày nào cũng học một tiếng thôi.
+KỂ: Hai đứa cùng xuất phát, cùng đặt một mục tiêu lớn.
+Hùng (cười): Hôm nào có hứng, tao làm cả đêm.
+Nam: Tao thì ngày nào cũng làm đều một tiếng thôi.
 
 CẢNH: sân khấu | Nam, Hùng
-BẬC THANG: Bốn năm du học
+BẬC THANG: Bốn năm bền bỉ
 LEO: Nam = 4 | Hùng = 2
-+ Tiếng Trung
-KỂ: Năm đầu, cả hai đều qua kỳ thi tiếng.
-+ Làm thêm
-KỂ: Năm hai, làm thêm mệt quá. Hùng bắt đầu bỏ học tối.
-+ Tiết kiệm
-KỂ: Năm ba, Nam vẫn học mỗi ngày một tiếng.
-+ Tốt nghiệp
-KỂ: Năm tư, Nam cầm bằng. Hùng vẫn ngồi ở bậc thứ hai.
++ Năm đầu
+KỂ: Năm đầu, cả hai đều rất hăng hái bước lên bậc một.
++ Thử thách
+KỂ: Năm hai, công việc mệt mỏi. Hùng bắt đầu bỏ buổi tối.
++ Kiên trì
+KỂ: Năm ba, Nam vẫn giữ đúng một tiếng mỗi ngày.
++ Về đích
+KỂ: Năm tư, Nam chạm đích. Hùng vẫn ngồi ở bậc thứ hai.
 
 CẢNH: sân khấu | Nam, Hùng
 [Nam: cười]
@@ -330,7 +330,7 @@ HÌNH PHẢI KHỚP LỜI (quan trọng nhất)
 - Dùng được với: đi bộ, chạy, đạp xe, đi xe máy, kéo vali đi. Mỗi phim nên có 2 đến 3 cảnh di chuyển, đổi hướng cho khác nhau.
 - Ăn ngoài phố hay chợ đêm: viết [Nam: ăn mì], máy tự đặt bàn ghế cạnh quán, người đi cùng tự ngồi chung bàn.
 - Ngồi nghỉ ngoài đường, trên tàu, trên xe buýt: [Nam: ngồi], máy tự chọn đúng chỗ có ghế.
-- Trong phòng trọ ở Đài Loan: [Nam: nằm ngủ] là nằm đúng giường, [Nam: mở tủ lạnh] là mở đúng cái tủ lạnh trong phòng. Buổi tối nhớ ghi đêm: CẢNH: phòng trọ ở Đài Loan, đêm.
+- Trong phòng trọ: [Nam: nằm ngủ] là nằm đúng giường, [Nam: mở tủ lạnh] là mở đúng cái tủ lạnh trong phòng. Buổi tối nhớ ghi đêm: CẢNH: xóm trọ, đêm hoặc CẢNH: phòng trọ ở Đài Loan, đêm.
 
 VIẾT ĐÚNG MẪU NÀY (máy đọc từng dòng, sai chữ là hỏng):
 TÊN: vế một, vế hai   (ngắn, vế hai gây tò mò)
@@ -351,12 +351,12 @@ DÙNG THÊM KHI CẦN, đừng dùng hết:
 - Cảnh nhà ban đêm: CẢNH: bếp nhà quê, đêm, đèn vàng | Mẹ. Cả nhà ăn cơm: thêm "bàn ăn" và mỗi người [Tên: ngồi].
 - [Nam: mờ đi] khi bị quên lãng, [Nam: rõ lại] khi có người nhận ra. RƠI (Mẹ): cốc, đặt trước câu KỂ có chữ rơi. Mỗi thứ nhiều nhất một lần mỗi phim.
 - Chuyện có tính tiền thì được dùng MỘT bảng:
-  BẢNG: Một tháng của tôi | ghi chú: Ví dụ, đơn vị Đài tệ
-  + Lương làm thêm = 15.000
+  BẢNG: Một tháng của tôi | ghi chú: Ví dụ, đơn vị triệu đồng
+  + Tiền lương = 12
   KỂ: Câu nói về dòng trên.
-  + Ăn, ở = -11.000
+  + Ăn, ở = -9
   KỂ: Câu nói về dòng trên.
-  + Còn lại = 4.000
+  + Còn lại = 3
   KỂ: Câu nói về dòng trên.
 
 CHỈ DÙNG CÁC TỪ SAU, không có thì chọn từ gần nhất:
@@ -366,13 +366,13 @@ Cảm xúc: ${t.cam.join(', ')}.
 Đồ vật để CẬN: ${t.vat.filter(v => v !== 'công thức').join(', ')}.
 
 NHÂN VẬT, giữ tính cách qua mọi phim:
-Nam là người kể. Mẹ ít lời, hay hỏi ăn cơm chưa. Bố lẳng lặng làm, không kể công. Tuấn là bạn cùng phòng ở Đài Loan, mồm độc mà thương bạn. Lan là người yêu của Nam, đang ở Việt Nam. Cô Tám là hàng xóm, hay tưởng đi nước ngoài là giàu, nhưng tốt bụng.
+Nam là người kể. Mẹ ít lời, hay hỏi ăn cơm chưa. Bố lẳng lặng làm, không kể công. Tuấn là bạn cùng phòng, mồm độc mà thương bạn. Lan là người yêu của Nam. Cô Tám là hàng xóm, hay tò mò chuyện xóm nhưng tốt bụng.
 Còn dùng được: Bà, Ông, Em gái, Ông chủ, Cô giáo. Người khác thì khai ngay dưới dòng NHẠC, ví dụ: VAI: Hà = bạn nữ. Kiểu người có: bạn nam, bạn nữ, nhân viên, chú, cô, thầy giáo, cô giáo.
 
 SỰ THẬT
-- Tiền, luật, visa, mức lương, mức phạt: phải tra trên mạng, ưu tiên trang chính phủ Đài Loan, ghi vào dòng NGUỒN: sau KẾT và đưa đường dẫn bên ngoài khối kịch bản. Không tra được thì bỏ con số, không đoán. Số chỉ để ví dụ thì nói rõ là ví dụ.
-- Không hứa thu nhập, không tô hồng du học, không nêu tên trung tâm hay người thật.
-- Lời đọc thì viết số bằng chữ (hai mươi giờ). Trong BẢNG thì viết bằng số.
+- Nếu có nhắc tới tiền bạc, luật pháp, mức phạt thật: kiểm tra nguồn chính thức và ghi vào dòng NGUỒN: sau KẾT. Số chỉ để ví dụ thì nói rõ là ví dụ.
+- Không nêu tên người hay tổ chức có thật để công kích, không hứa hẹn phóng đại.
+- Lời đọc thì viết số bằng chữ (mười hai triệu). Trong BẢNG thì viết bằng số.
 
 ${nhieu ? 'SAU KẾT, mỗi phim chỉ thêm một dòng, không viết bài đăng:\nCHỮ BÌA: 2 đến 4 chữ | 2 đến 4 chữ' : 'SAU KẾT, viết thêm các mục này để đăng bài:\n' + MUC_BAI}
 

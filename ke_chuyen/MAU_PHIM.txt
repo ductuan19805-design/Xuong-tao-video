@@ -1,18 +1,18 @@
-TÊN: Ba năm ở Đài, một ngày về làng
+TÊN: Ba năm xa nhà, một ngày về làng
 KIỂU: phim
 NHẠC: nhẹ
 
-CẢNH: xưởng Đài Loan | Nam
+CẢNH: xóm trọ, đêm | Nam
 [Nam: làm việc, mệt]
-KỂ: Ba năm ở Đài, hôm nào gọi về, tôi cũng bảo *con khỏe*.
+KỂ: Ba năm lên phố tự lập, hôm nào gọi về, tôi cũng bảo *con khỏe*.
 [Nam: lau mồ hôi, mệt]
 KỂ: Tan ca mười giờ đêm, áo ướt hai lần.
 
 CẢNH: chuyến tàu đêm | Nam
 [Nam: nắm tay vịn, buồn]
-KỂ: Chuyến tàu cuối, cả toa chỉ có mình tôi.
+KỂ: Chuyến xe cuối, cả khoang chỉ còn lác đác vài người.
 
-CẢNH: phòng trọ ở Đài Loan, đêm | Nam
+CẢNH: ký túc xá, đêm | Nam
 [Nam: ăn mì]
 KỂ: Bữa tối là bát mì gói, ăn cho xong.
 
@@ -24,20 +24,20 @@ Nam (cười): Con ăn rồi. Có cả canh cá mẹ ạ.
 KỂ: Mẹ im một lúc.
 Mẹ (ấm áp, chốt): Canh cá mà mẹ nghe tiếng xé gói mì?
 
-BẢNG: Một tháng của tôi | ghi chú: Ví dụ, đơn vị Đài tệ
-+ Lương làm thêm = 15.680
-+ Ăn, ở, bảo hiểm = -12.326
-KỂ: Làm thêm hai mươi giờ một tuần, trừ ăn, trừ ở.
-+ Còn lại = 3.354
-KỂ: Còn hơn ba nghìn Đài tệ, tôi bỏ riêng vào phong bì.
+BẢNG: Một tháng của tôi | ghi chú: Ví dụ, đơn vị triệu đồng
++ Lương tháng = 12
++ Ăn, trọ, chi tiêu = -9
+KỂ: Làm đủ cả tháng, trừ tiền nhà, tiền ăn.
++ Còn lại = 3
+KỂ: Còn ba triệu, tôi cất riêng vào phong bì chờ Tết.
 
-CẢNH: sân bay | Nam
+CẢNH: bến xe | Nam
 [Nam: kéo vali đi]
-KỂ: Ra trường, tôi mua *vé một chiều* về nhà.
+KỂ: Cuối năm ấy, tôi mua *vé một chiều* về nghỉ phép sớm.
 
 CẢNH: cổng làng, chiều | Nam
 [Nam: đạp xe, cười]
-KỂ: Từ bến xe về, tôi mượn cái xe đạp cũ.
+KỂ: Từ đầu xã về, tôi mượn chiếc xe đạp cũ.
 KỂ: Đường làng vẫn thế, chỉ có tôi là khác.
 
 CẢNH: sân nhà quê | Mẹ
@@ -53,4 +53,4 @@ KỂ: Tôi định nói nhiều lắm. Cuối cùng chẳng nói được câu n
 Mẹ (ấm áp): Ăn cơm chưa con?
 
 KẾT: Đi xa mấy năm, | mẹ vẫn hỏi một câu. | Mẹ bạn hay hỏi câu gì?
-NGUỒN: Con số trong bảng chỉ là ví dụ, tính theo hai mươi giờ làm thêm một tuần.
+NGUỒN: Con số trong bảng chỉ là ví dụ minh họa.
