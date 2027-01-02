@@ -34,6 +34,7 @@
 <a href="/doi-that"><svg viewBox="0 0 24 24"><path d="M12 3.5L21 19.5H3z"/><path d="M12 10v4.5M12 17v.2"/></svg><span>Đời thật</span><small>Drama, bí ẩn, phá án</small></a>
 <a href="/kich-tinh"><svg viewBox="0 0 24 24"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9l1-4 15-1 .5 3.5zM9 5l2 4M14 4.6l2 4"/></svg><span>Kịch tính</span><small>Truyện dài nhiều tập</small></a>
 <a href="/ke-chuyen"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.6"/><path d="M12 8.5v6M7 11.5h10M12 14.5l-4 6M12 14.5l4 6"/></svg><span>Người que</span><small>Nền tranh, ẩn dụ</small></a>
+<a href="/cat-dan"><svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 16.5h5"/></svg><span>Cắt dán 3D</span><small>Báo giấy stop-motion</small></a>
 <a href="/phim-hay"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><span>Phim hay</span><small>Hoạt hình 2D</small></a>
 <div class="nav-nhom">Công cụ khác</div>
 <a href="/dung-video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.6L21 7.5v9l-5.5-3.1"/></svg><span>Dựng video</span><small>AI Editor người thật</small></a>
@@ -76,6 +77,6 @@ window.xemTo=url=>{const o=document.createElement('div');o.className='xemto';con
 // tự nạp thêm nhạc nền do người dùng tải lên ở /tai-nguyen vào ô chọn nhạc của các trang dựng phim
 if(!/^\/(ve-tay|tai-nguyen)/.test(cur)){const sn=document.getElementById('nhac');if(sn&&sn.tagName==='SELECT')fetch('/api/nhac').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.list)return;const co=new Set([...sn.options].map(o=>o.value)),v=sn.value,tat=[...sn.options].find(o=>o.value==='tat');for(const n of d.list)if(!co.has(n.key)){const op=new Option(n.ten,n.key);tat?sn.add(op,tat):sn.add(op)}if([...sn.options].some(o=>o.value===v))sn.value=v}).catch(()=>{})}
 // chặn mọi link mở thẳng tệp: ứng dụng ở màn hình chính không có nút quay lại
-addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),m=h.match(/^\/(?:(?:am|dt|kc|kt|ph|mx)\/)?v\/[a-z0-9]+(?:\/(tai|bia|bia_ngang|ngang|ngang_tai|1))?$/);if(!m)return;if(/tai$|^1$/.test(m[1]||'')){if(!(APP||/Android/i.test(navigator.userAgent)))return;e.preventDefault();e.stopImmediatePropagation();window.luuVeMay(h)}else{e.preventDefault();e.stopImmediatePropagation();window.xemTo(h)}},true)
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),m=h.match(/^\/(?:(?:am|dt|kc|kt|ph|mx|cd)\/)?v\/[a-z0-9]+(?:\/(tai|bia|bia_ngang|ngang|ngang_tai|1))?$/);if(!m)return;if(/tai$|^1$/.test(m[1]||'')){if(!(APP||/Android/i.test(navigator.userAgent)))return;e.preventDefault();e.stopImmediatePropagation();window.luuVeMay(h)}else{e.preventDefault();e.stopImmediatePropagation();window.xemTo(h)}},true)
 })()
 </script>

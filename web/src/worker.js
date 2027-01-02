@@ -9,6 +9,7 @@ import KT_PAGE from './kich_tinh.html';
 import DT_PAGE from './doi_that.html';
 import AM_PAGE from './anime.html';
 import MX_PAGE from './mo_xe.html';
+import CD_PAGE from './cat_dan.html';
 import DV_PAGE from './dung_video.html';     // dựng video người thật (AI Editor)
 import SUA_CANH from './sua_canh.html';     // bảng sửa từng cảnh
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
@@ -18,6 +19,7 @@ const KC_WF = 'ke-chuyen.yml';        // phim người que (kể chuyện đa th
 const PH_WF = 'phim-hay.yml';         // phim hoạt hình 2D, máy dựng ở kho kenhgt247/Phim-hay
 const AM_WF = 'anime.yml';            // phim anime vẽ bằng code, máy dựng ở anime/
 const MX_WF = 'mo-xe.yml';            // video "Mổ xẻ 3D" (bung linh kiện), máy dựng ở mo_xe/
+const CD_WF = 'cat-dan.yml';          // phim "Cắt dán 3D" (báo giấy stop-motion), máy dựng ở cat_dan/
 const DT_WF = 'doi-that.yml';         // phim "Đời thật" (drama, bí ẩn, phá án), máy dựng ở phim_bo/
 const KT_WF = 'kich-tinh.yml';        // phim kịch tính (tổng tài, thần y, xuyên không), máy dựng ở tong_tai/
 const enc = new TextEncoder();
@@ -375,6 +377,9 @@ export default {
     if (p === '/mo-xe' || p === '/mo-xe/') {
       return trang(MX_PAGE);
     }
+    if (p === '/cat-dan' || p === '/cat-dan/') {
+      return trang(CD_PAGE);
+    }
     if (p === '/dung-video' || p === '/dung-video/') {
       return trang(DV_PAGE);
     }
@@ -420,6 +425,7 @@ export default {
           'dt-': ['Đời thật', '/dt/v/', '/doi-that'],
           'kt-': ['Kịch tính', '/kt/v/', '/kich-tinh'],
           'kc-': ['Người que', '/kc/v/', '/ke-chuyen'],
+          'cd-': ['Cắt dán 3D', '/cd/v/', '/cat-dan'],
           'mx-': ['Mổ xẻ 3D', '/mx/v/', '/mo-xe'],
           'ph-': ['Phim hay 2D', '/ph/v/', '/phim-hay'],
           'job-': ['Vẽ tay', '/v/', '/ve-tay'],
@@ -597,6 +603,159 @@ export default {
         if (rel) {
           await gh(env, `/releases/${rel.id}`, { method: 'DELETE' });
           await gh(env, `/git/refs/tags/am-${id}`, { method: 'DELETE' });
+        }
+        return json({ ok: true });
+      }
+      // ---------- CẮT DÁN BÁO GIẤY 3D ----------
+      if (p === '/cd/parser.js') {
+        const r = await rawFile(env, 'cat_dan/parser.js');
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'private, max-age=120' } });
+      }
+      let cd = p.match(/^\/cd\/mau\/([a-z0-9_]+)\.txt$/);
+      if (cd) {
+        const r = await rawFile(env, `cat_dan/mau/${cd[1]}.txt`);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'private, max-age=120' } });
+      }
+      if (p === '/api/cd/tim' && req.method === 'GET') {
+        const q = String(url.searchParams.get('q') || '').trim().slice(0, 120);
+        if (!q) return json({ items: [] });
+        const UA = 'XuongKeChuyen/1.0 (https://github.com/ductuan19805-design/Xuong-tao-video)';
+        const timWM = async query => {
+          const qp = new URLSearchParams({
+            action: 'query', generator: 'search', gsrsearch: query, gsrnamespace: '6', gsrlimit: '18',
+            prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '800', iiextmetadatafilter: 'LicenseShortName', format: 'json',
+          });
+          const r = await fetch('https://commons.wikimedia.org/w/api.php?' + qp.toString(), { headers: { 'user-agent': UA } });
+          if (!r.ok) return [];
+          const data = await r.json().catch(() => ({}));
+          if (data.error) return [];
+          const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
+          const out = [];
+          for (const pg of pages) {
+            const i = pg.imageinfo && pg.imageinfo[0];
+            if (!i || !/^image\/(jpeg|png|webp)$/i.test(i.mime || '')) continue;
+            if ((i.width || 0) < 420 || (i.height || 0) < 320) continue;
+            const title = String(pg.title || '').replace(/^File:/i, '');
+            if (/(logo|icon|flag_of|coat_of_arms|signature|diagram)/i.test(title)) continue;
+            out.push({
+              title, width: i.width, height: i.height,
+              thumb: i.thumburl || i.url, url: i.thumburl || i.url,
+              license: (i.extmetadata && i.extmetadata.LicenseShortName && i.extmetadata.LicenseShortName.value) || '',
+            });
+            if (out.length >= 12) break;
+          }
+          return out;
+        };
+        const timWiki = async query => {
+          const qp = new URLSearchParams({
+            action: 'query', generator: 'search', gsrsearch: query, gsrlimit: '12',
+            prop: 'pageimages', pithumbsize: '1000', pilicense: 'any', format: 'json',
+          });
+          const r = await fetch('https://en.wikipedia.org/w/api.php?' + qp.toString(), { headers: { 'user-agent': UA } });
+          if (!r.ok) return [];
+          const data = await r.json().catch(() => ({}));
+          if (data.error) return [];
+          const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
+          const out = [];
+          for (const pg of pages) {
+            const th = pg.thumbnail;
+            if (!th || !th.source || (th.width || 0) < 360 || (th.height || 0) < 260) continue;
+            const title = String(pg.pageimage || pg.title || '');
+            if (/(\.svg|logo|icon|flag_of|coat_of_arms|map_of)/i.test(title + ' ' + th.source)) continue;
+            out.push({ title, width: th.width, height: th.height, thumb: th.source, url: th.source, license: 'Wikipedia' });
+            if (out.length >= 12) break;
+          }
+          return out;
+        };
+        let items = await timWM(q);
+        const ws = q.split(/\s+/).filter(Boolean);
+        if (items.length < 3 && ws.length > 2) {
+          const extra = await timWM(ws.slice(0, 2).join(' '));
+          const seen = new Set(items.map(x => x.title));
+          for (const it of extra) if (!seen.has(it.title) && items.length < 12) { seen.add(it.title); items.push(it); }
+        }
+        if (items.length < 3) {
+          const wiki = await timWiki(q);
+          const seen = new Set(items.map(x => x.url));
+          for (const it of wiki) if (!seen.has(it.url) && items.length < 12) { seen.add(it.url); items.push(it); }
+        }
+        return json({ items });
+      }
+      if (p === '/api/cd/tao' && req.method === 'POST') {
+        const d = await req.json(), script = String(d.script || '');
+        if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
+        if (script.length > 25000) return err('Kịch bản quá dài. Kiểu Cắt dán 3D đẹp nhất từ 45 giây đến 2 phút.');
+        const anh_url = {};
+        for (const [k, v] of Object.entries(d.anh_url || {}).slice(0, 14)) {
+          const sk = String(k).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+          const sv = String(v || '').trim();
+          if (sk && /^https:\/\/([a-z0-9-]+\.)?wikimedia\.org\//i.test(sv)) anh_url[sk] = sv.slice(0, 600);
+        }
+        const anh_up = {};
+        let totB64 = 0;
+        for (const [k, v] of Object.entries(d.anh_up || {}).slice(0, 10)) {
+          const sk = String(k).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+          const sv = String(v || '');
+          if (!sk || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(sv)) continue;
+          if (sv.length > 3_500_000) return err(`Ảnh [${sk}] quá nặng (tối đa ~2.5 MB).`);
+          totB64 += sv.length;
+          if (totB64 > 15_000_000) return err('Tổng dung lượng ảnh tải lên quá lớn (tối đa ~11 MB).');
+          anh_up[sk] = sv;
+        }
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const coAnh = Object.keys(anh_up).length > 0;
+        if (coAnh) {
+          const relRes = await gh(env, '/releases', {
+            method: 'POST',
+            body: JSON.stringify({ tag_name: `cdin-${id}`, name: `cdin-${id}`, body: 'Ảnh tạm cho Cắt dán 3D', prerelease: true }),
+          });
+          if (!relRes.ok) return err('Không tạo được kho ảnh tạm (' + relRes.status + ').', 502);
+          const rel = await relRes.json();
+          const upRes = await fetch(`https://uploads.github.com/repos/${env.REPO}/releases/${rel.id}/assets?name=anh.json`, {
+            method: 'POST',
+            headers: {
+              authorization: `Bearer ${env.GH_TOKEN}`, 'user-agent': 'hdvetay',
+              'x-github-api-version': '2022-11-28', 'content-type': 'application/json',
+            },
+            body: JSON.stringify(anh_up),
+          });
+          if (!upRes.ok) {
+            await gh(env, `/releases/${rel.id}`, { method: 'DELETE' }).catch(() => 0);
+            await gh(env, `/git/refs/tags/cdin-${id}`, { method: 'DELETE' }).catch(() => 0);
+            return err('Không gửi được ảnh lên máy dựng (' + upRes.status + ').', 502);
+          }
+        }
+        const job = JSON.stringify({
+          id, script,
+          khung: d.khung === 'ngang' ? 'ngang' : 'doc',
+          chat_luong: d.chat_luong === 'dep' ? 'dep' : 'nhanh',
+          phu_de: d.phu_de !== false,
+          nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50),
+          nhac_vol: Math.max(0, Math.min(100, Number(d.nhac_vol ?? 42) || 0)),
+          giong_ke: String(d.giong_ke || '').slice(0, 30),
+          kenh: String(d.kenh || '').slice(0, 48),
+          anh_url,
+        });
+        if (job.length > 58000) return err('Kịch bản quá dài.');
+        const r = await gh(env, `/actions/workflows/${CD_WF}/dispatches`, {
+          method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job, co_anh: coAnh ? '1' : '0' } }),
+        });
+        if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
+        return json({ ok: true, id });
+      }
+      cd = p.match(/^\/api\/cd\/trangthai\/([a-z0-9]+)$/);
+      if (cd) return json(await status(env, cd[1], 'cd', CD_WF));
+      cd = p.match(/^\/cd\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
+      if (cd) return videoProxy(req, env, cd[1], cd[2] === 'tai' ? '1' : cd[2] || '', 'cd');
+      if (p === '/api/cd/ds') return json(await dsPhim(env, new URL(req.url), 'cd-', i => ({ khung: i.khung || 'doc', bai: i.bai || '', doc_chua_ro: i.doc_chua_ro || [], cau_mat_tieng: i.cau_mat_tieng || [] })));
+      if (p === '/api/cd/xoa' && req.method === 'POST') {
+        const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
+        const rel = id && await ghJson(env, `/releases/tags/cd-${id}`);
+        if (rel) {
+          await gh(env, `/releases/${rel.id}`, { method: 'DELETE' });
+          await gh(env, `/git/refs/tags/cd-${id}`, { method: 'DELETE' });
         }
         return json({ ok: true });
       }
