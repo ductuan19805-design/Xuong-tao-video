@@ -361,7 +361,7 @@ function parse(src) {
     if ((m = l.match(/^NHẠC\s*:\s*(.+)$/i))) { const b = bo(m[1]); kb.nhac = /tuoi|vui/.test(b) ? 'tuoi_sang' : /tat|khong/.test(b) ? 'tat' : /nhe/.test(b) ? 'nhe_nhang' : 'tram_lang'; continue; }
     if ((m = l.match(/^GIỌNG KỂ\s*:\s*(.+)$/i))) { kb.ke = m[1].trim(); continue; }
     if (/^VAI\s*:/i.test(l)) continue;
-    if ((m = l.match(/^KIỂU\s*:\s*(.+)$/i))) { kb.kieu = /tranh|chi tiet/.test(bo(m[1])) ? 'tranh' : /phim|dien anh/.test(bo(m[1])) ? 'phim' : 'que'; if (/san khau/.test(bo(m[1]))) kb.sk = 1; continue; }
+    if ((m = l.match(/^KIỂU\s*:\s*(.+)$/i))) { const b = bo(m[1]); kb.kieu = /tranh|chi tiet/.test(b) ? 'tranh' : /phim|dien anh/.test(b) ? 'phim' : 'que'; if (/san khau/.test(b)) kb.sk = 1; if (/toi|kinh di/.test(b)) kb.nenToi = 1; continue; }
     if ((m = l.match(/^NHÃN\s*:\s*(.*)$/i))) { if (/^(tắt|bỏ|không)?$/i.test(m[1].trim())) kb.nhan = {}; else { kb.nhan = { ...(kb.nhan || {}) }; m[1].split(/[|;]/).forEach(p => { const k = p.indexOf('='); if (k < 0) return; const a = p.slice(0, k).trim(), v = p.slice(k + 1).trim(); if (!a) return; if (v) kb.nhan[a] = v.toUpperCase(); else delete kb.nhan[a]; }); } if (sc) sc.nhan = { ...kb.nhan }; continue; } // nhãn chữ trên đầu: NHÃN: Nam = BẠN | Hùng = BẠN THÂN
     if ((m = l.match(/^LỜI MỜI\s*:\s*(.+)$/i))) { kb.moi = m[1].trim(); continue; } // câu đọc mời lưu, theo dõi ở cuối; "LỜI MỜI: tắt" để bỏ
     if ((m = l.match(/^KẾT\s*:\s*(.+)$/i))) { const q = m[1].split('|').map(x => x.trim()).filter(Boolean); can(); khung = null; day({ loai: 'ket', ket: q, loi: q.join('. ').replace(/([?!.,…])\.\s/g, '$1 '), d: mods('') }); noiTiep = null; continue; }
@@ -446,6 +446,7 @@ function parse(src) {
   if (kb.kieu === 'phim') hopCanh(kb, tenTrong); else kb.canh.forEach(c => { for (const k of ['nen', 'doi']) while (c[k] && NEN[c[k]].moi) c[k] = noiHP(NEN[c[k]].ten.replace(/ (Đài Loan|Hàn Quốc|tự động)$/, '')) || NEN[c[k]].gan || 'pho_viet'; }); // kiểu cũ chưa có nền mới: dùng nơi gần nhất
   if (kb.sk) { kb.kieu = 'que'; kb.canh.forEach(c => { c.nen = 'san_khau'; if (c.doi) c.doi = 'san_khau'; c.gio = ''; c.mua = 0; }); kb.bao = kb.bao.filter(b => !/^Chưa có bối cảnh/.test(b)); } // sân khấu: mọi cảnh trên cùng một sân khấu tối
   else if (kb.canh.some(c => c.nen === 'san_khau' || c.doi === 'san_khau')) kb.kieu = 'que';
+  if (kb.nenToi && !kb.sk) kb.canh.forEach(c => { if (!c.gio) c.gio = 'dem'; });
   return kb;
 }
 
@@ -1270,7 +1271,7 @@ function chotQ(S, t, v) { // chớp sáng và các vệt tập trung quanh mặt
 // bản ngang: người đứng thoáng hơn cho kín khung, trừ cảnh ôm nhau hoặc đưa đồ
 const nguoiNg = cs => cs.An || (cs.An = (k => cs.A.map(a => ({ ...a, x: QX + (a.x - QX) * k })))(cs.A.some(a => a.ev.some(e => ['om', 'duatien', 'nhan'].includes(e.hanh))) ? 1 : 1.4));
 function drawQ(ctx, tl, t, env, ngang) {
-  datKhung(ngang); g = ctx; T = t; boil = Math.floor(t * 7); sd = 0; HALO = 0; FT = FTQ; SK = !!tl.kb.sk; const bien = env || (x => { const n = tl.noi.find(q => x >= q.t && x < q.t + q.d); return n ? Math.abs(Math.sin(x * 13) + .4 * Math.sin(x * 23)) * .6 : 0; });
+  datKhung(ngang); g = ctx; T = t; boil = Math.floor(t * 7); sd = 0; HALO = 0; FT = FTQ; SK = !!(tl.kb.sk || tl.kb.nenToi); const bien = env || (x => { const n = tl.noi.find(q => x >= q.t && x < q.t + q.d); return n ? Math.abs(Math.sin(x * 13) + .4 * Math.sin(x * 23)) * .6 : 0; });
   g.setTransform(1, 0, 0, 1, 0, 0); FR(0, 0, QW, QF, SK ? NEN_TOI : PAPER); const ten = tl.kb.ten, ph_ = ten.split(/,\s+/), dt = ph_.length === 2 ? [ph_[0] + ',', ph_[1]] : ten.length > 20 ? (x => [x.slice(0, Math.ceil(x.length / 2)).join(' '), x.slice(Math.ceil(x.length / 2)).join(' ')])(ten.split(' ')) : [ten]; if (NG) { const co = voiFont(FTT, () => { let z = 46; for (; z > 26; z -= 2) { g.font = `800 ${z}px ${FT}`; if (g.measureText(dt.join(' ')).width < 1180) break; } return z; }); let x = 44; dt.forEach((s, i) => { TT(s, x, 48, co, { al: 'left', col: i ? (SK ? YEL : RED) : (SK ? '#f7efdc' : INK) }); g.font = `800 ${co}px ${FTT}`; x += g.measureText(s + ' ').width; }); } else { const cs_ = Math.min(...dt.map(s => coVua(s, dt.length > 1 ? 72 : 86, 980, 800, FTT))); dt.forEach((s, i) => TT(s, 540, dt.length > 1 ? 168 + i * 84 : 214, Math.min(cs_, 66), { col: i ? (SK ? YEL : RED) : (SK ? '#f7efdc' : INK) })); }
   let i = tl.shots.length - 1; while (i > 0 && tl.shots[i].t0 > t) i--; const S = tl.shots[i], cs = NG ? { ...tl.canh[S.ci], A: nguoiNg(tl.canh[S.ci]) } : tl.canh[S.ci]; g.save(); g.beginPath(); g.rect(0, QY, QW, QH); g.clip(); g.translate(0, QY);
   if (S.co === 'chu') { FR(0, 0, QW, QH, '#1d1a24'); const k = ez((t - S.t0) / .4), l = voiFont(FTT, () => goi(S.chu, 88, QW - 200, 800)); g.globalAlpha = k; l.forEach((s, q) => TT(s, QM, QH / 2 + (q - (l.length - 1) / 2) * 112, 88, { col: '#f7efdc' })); if (S.phan) TX('PHẦN ' + S.phan, QM, QH / 2 - (l.length - 1) * 56 - 140, 44, { w: 800, col: YEL }); P([[QM - 90 * k, QH / 2 + l.length * 58 + 40], [QM + 90 * k, QH / 2 + l.length * 58 + 40]], { w: 9, col: YEL }); g.globalAlpha = 1; }
@@ -1293,7 +1294,7 @@ function drawQ(ctx, tl, t, env, ngang) {
   for (const c of tl.canh.slice(1)) { if (c.cat) continue; const u = (t - c.t0 + .22) / .44; if (u > 0 && u < 1) { g.fillStyle = YEL; const m = NG ? 2250 : 1400, x = -(m + 100) + u * (QW + m + 520); g.beginPath(); g.moveTo(x - 100, 0); g.lineTo(x + m, 0); g.lineTo(x + m - 150, QH); g.lineTo(x - 250, QH); g.fill(); } }
   g.restore(); sd = 9000; P([[-10, QY], [QW + 10, QY]], { w: 8 }); P([[-10, QY + QH], [QW + 10, QY + QH]], { w: 8 });
   const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) { if (NG) phuDe(ph, t, QM, 994, 56, 1640, { cao: 70, trang: SK }); else phuDe(ph, t, QM, QY + QH + 64, 64, 740, { mot: 1, trang: SK }); } else if (S.co === 'ket') { TX(tl.kb.con ? 'Theo dõi để xem phần tiếp theo' : 'Theo dõi để nghe chuyện sau', QM, NG ? 998 : QY + QH + 76, 52, { w: 800, col: SK ? '#f7efdc' : INK }); }
-  if (!NG && NHAN !== 'cu') nhanKenh(tl, S); else { if (CH) TT(CH, NG ? 1876 : 540, NG ? 34 : 1690, NG ? 28 : 36, { col: '#4b4542', al: NG ? 'right' : 'center' }); if (GC) TX(GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC, NG ? 1876 : 540, NG ? 68 : 1738, NG ? 22 : 26, { al: NG ? 'right' : 'center', w: 500, col: '#857c73' }); }
+  if (!NG && NHAN !== 'cu') nhanKenh(tl, S); else { if (CH) TT(CH, NG ? 1876 : 540, NG ? 34 : 1690, NG ? 28 : 36, { col: SK ? '#d7ccbc' : '#4b4542', al: NG ? 'right' : 'center' }); if (GC) TX(GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC, NG ? 1876 : 540, NG ? 68 : 1738, NG ? 22 : 26, { al: NG ? 'right' : 'center', w: 500, col: SK ? '#9f9486' : '#857c73' }); }
   if (t > tl.T - .4) { g.globalAlpha = ez((t - tl.T + .4) / .4); FR(0, QY, QW, QH, SK ? NEN_TOI : PAPER); g.globalAlpha = 1; }
 }
 
@@ -1315,12 +1316,12 @@ const anhKenh = (cx, cy, r, tl) => CHE !== 'yt' ? anhBac(cx, cy, r) : coChoKB(tl
 function tenKenh(tl) { const t = (CH || '').split(/\s*[·|]\s*/).filter(Boolean); if (t.length) return [t[0], t.slice(1).join(' · ') || (coChoKB(tl) ? 'Ở cái làng này' : 'Kể chuyện')]; return ['', '']; }
 const NUT_KET = () => CHE === 'yt' ? ['Thích', 'Đăng ký', 'Lưu', 'Chia sẻ'] : ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'];
 function nhanKenh(tl, S) { const gc = GC ? (GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC) : '';
-  if (NHAN === 'tren') { if (CH) TT(CH, 540, 46, 34, { col: '#4b4542' }); if (gc) TX(gc, 540, 88, 24, { w: 500, col: '#857c73' }); return; }
+  if (NHAN === 'tren') { if (CH) TT(CH, 540, 46, 34, { col: SK ? '#d7ccbc' : '#4b4542' }); if (gc) TX(gc, 540, 88, 24, { w: 500, col: SK ? '#9f9486' : '#857c73' }); return; }
   if (NHAN === 'huy' && S.co !== 'ket' && !S.hai && CHE !== 'yt' && CH) { const y = QY + 78, ten = CH, mo = 1 - cl((T - 3) / .4); // sau 3 giây chỉ còn hình tròn
     if (mo > 0) { const w = voiFont(FTT, () => { g.font = `800 38px ${FTT}`; return g.measureText(ten).width; }) + 150; g.save(); g.globalAlpha = mo; R(34, y - 42, w, 84, '#fffdf6', 7); const of = FT; FT = FTT; TX(ten, 34 + 92 + (w - 92) / 2, y + 2, 38, { w: 800 }); FT = of; g.restore(); }
     anhBac(76, y, 58); }
   if (NHAN === 'goc') anhBac(90, QY + QH + 64, 60);
-  if (gc) TX(gc, 540, QY + QH + 116, 22, { w: 500, col: '#857c73' }); }
+  if (gc) TX(gc, 540, QY + QH + 116, 22, { w: 500, col: SK ? '#9f9486' : '#857c73' }); }
 
 function bieuTuong(i) { // tim, theo dõi, lưu, chia sẻ
   if (i === 0) { const p = []; for (let k = 0; k < 44; k++) { const a = k / 44 * Math.PI * 2; p.push([16 * Math.pow(Math.sin(a), 3) * 3.9, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 3.9 - 4]); } P(p, { close: 1, fill: RED, w: 7 }); }
