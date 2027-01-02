@@ -1,5 +1,7 @@
-// HD Vẽ Tay – Du Học Hải Dương.
+// Xưởng Kể Chuyện – hệ thống dựng video tự động.
 // Trang web chỉ nhận kịch bản và chuyển lệnh; video được dựng trên GitHub Actions và lưu ở mục Releases.
+import HOME_PAGE from './trang_chu.html';
+import TN_PAGE from './tai_nguyen.html';
 import PAGE from './page.html';
 import KC_PAGE from './ke_chuyen.html';
 import PH_PAGE from './phim_hay.html';
@@ -223,7 +225,7 @@ const PH_MOTIONS = ['nhẹ nhàng', 'gật đầu', 'lắc đầu', 'nghiêng đ
 const PH_SCENES = ['Sân bay B7', 'Sân nhà', 'Phòng khách', 'Bếp nhà', 'Phòng ngủ', 'Băng chuyền hành lý', 'Máy bay', 'Đại học', 'Lớp học',
   'Thư viện', 'Ký túc xá', 'Văn phòng du học', 'Căng tin', 'Chợ đêm', 'Nhà hàng', 'Bếp nhà hàng', 'Cửa hàng tiện lợi', 'Tàu điện',
   'Đường phố', 'Bệnh viện', 'Ngân hàng', 'Công viên', 'Đón taxi', 'Lễ tốt nghiệp', 'Chợ Tết'];
-const PH_BRAND = 'BÙI VĂN BẮC / CHUYỆN DU HỌC';
+const PH_BRAND = '';
 const PH_USER = 'phim_hay/nhan_vat';
 function phRaw(env, path) {
   return fetch(`https://raw.githubusercontent.com/kenhgt247/Phim-hay/${env.PH_REF || 'main'}/phim3/${path}`, { cf: { cacheTtl: 300 } });
@@ -352,7 +354,13 @@ export default {
     const url = new URL(req.url);
     const p = url.pathname;
     if (p === '/' || p === '/index.html') {
+      return trang(HOME_PAGE);
+    }
+    if (p === '/ve-tay' || p === '/ve-tay/') {
       return trang(PAGE);
+    }
+    if (p === '/tai-nguyen' || p === '/tai-nguyen/') {
+      return trang(TN_PAGE);
     }
     if (p === '/phim-hay' || p === '/phim-hay/') {
       return trang(PH_PAGE);
@@ -385,8 +393,8 @@ export default {
     }
     if (p === '/manifest.webmanifest') {
       return new Response(JSON.stringify({
-        name: 'HD Vẽ Tay – Du Học Hải Dương', short_name: 'Vẽ Tay', start_url: '/', scope: '/', display: 'standalone',
-        background_color: '#f7f3e9', theme_color: '#2046aa', lang: 'vi',
+        name: 'Xưởng Kể Chuyện', short_name: 'Xưởng Video', start_url: '/', scope: '/', display: 'standalone',
+        background_color: '#f6eee0', theme_color: '#17130f', lang: 'vi',
         icons: [{ src: '/icon-180.png', sizes: '180x180', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
       }), { headers: { 'content-type': 'application/manifest+json', 'cache-control': 'public, max-age=3600' } });
     }
@@ -401,6 +409,29 @@ export default {
       return new Response('Không tìm thấy', { status: 404 });
     }
     try {
+      if (p === '/api/me') return json({ ok: true, ai: !!env.AI, claude: !!env.CLAUDE_KEY, link: !!env.SUPADATA_KEY });
+      if (p === '/api/gan-day') {
+        const MAP = {
+          'am-': ['Anime 3D', '/am/v/', '/anime'],
+          'dt-': ['Đời thật', '/dt/v/', '/doi-that'],
+          'kt-': ['Kịch tính', '/kt/v/', '/kich-tinh'],
+          'kc-': ['Người que', '/kc/v/', '/ke-chuyen'],
+          'mx-': ['Mổ xẻ 3D', '/mx/v/', '/mo-xe'],
+          'ph-': ['Phim hay 2D', '/ph/v/', '/phim-hay'],
+          'job-': ['Vẽ tay', '/v/', '/ve-tay'],
+        };
+        const rels = await ghJson(env, '/releases?per_page=30') || [], items = [];
+        for (const r of rels) {
+          const hit = Object.entries(MAP).find(([k]) => r.tag_name.startsWith(k));
+          if (!hit) continue;
+          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
+          if (!info.ok) continue;
+          const [pre, [loai, vbase, trangUrl]] = hit, id = r.tag_name.slice(pre.length);
+          items.push({ id, loai, title: info.title || id, seconds: info.seconds || 0, at: r.published_at || r.created_at, xem: vbase + id, tai: vbase + id + '/tai', bia: vbase + id + '/bia', trang: trangUrl });
+        }
+        items.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+        return json({ items: items.slice(0, 12) });
+      }
       // ---------- DỰNG VIDEO NGƯỜI THẬT ----------
       if (p === '/api/dv/vao') return json({ ok: true, ai: !!env.AI });
       if (p === '/api/dv/nghe' && req.method === 'POST') return await dvNghe(req, env);

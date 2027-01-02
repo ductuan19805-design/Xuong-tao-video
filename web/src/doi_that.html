@@ -49,9 +49,9 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <header id=dau><div><span>ĐỜI THẬT</span></div><nav id=buoc aria-label="Các bước"><button data-b=1><b>1</b>Câu lệnh</button><button data-b=2><b>2</b>Kịch bản</button><button data-b=3><b>3</b>Xem thử</button><button data-b=4><b>4</b>Phim</button></nav></header>
 <main><div class=cot>
 <section data-b=1><h2>Lấy câu lệnh viết chuyện</h2><p>Chép câu lệnh, dán vào ChatGPT. Nó viết kịch bản đúng dạng máy đọc được.</p>
-<label style="margin-bottom:0">Chuyện ở đâu</label><div class=chon id=nuoc role=group aria-label="Chuyện ở đâu"><button data-k=dai aria-pressed=true>Đài Loan</button><button data-k=han aria-pressed=false>Hàn Quốc</button></div>
+<label style="margin-bottom:0">Thể loại chuyện</label><div class=chon id=nuoc role=group aria-label="Thể loại chuyện"><button data-k=xa_hoi aria-pressed=true>Đời thường · Drama</button><button data-k=bi_an aria-pressed=false>Bí ẩn · Phá án</button><button data-k=hai aria-pressed=false>Hài · Bất ngờ</button><button data-k=xa_nha aria-pressed=false>Xa quê · Du học</button></div>
 <label>Chủ đề<select id=dong></select></label>
-<label>Ý của bạn (có thể để trống)<textarea id=y rows=3 placeholder="Ví dụ: em gái làm quán rượu, giấu mẹ, một tối gặp đúng thầy giáo vào uống"></textarea></label>
+<label>Ý của bạn (có thể để trống)<textarea id=y rows=3 placeholder="Ví dụ: nửa đêm nhận được tin nhắn từ số lạ biết chính xác mình đang làm gì trong phòng..."></textarea></label>
 <label>Phim dài<select id=dai><option value=1>Khoảng 1 phút</option><option value=1.5 selected>Khoảng 1 phút rưỡi</option><option value=2>Khoảng 2 phút</option><option value=3>Khoảng 3 phút</option></select></label>
 <div class=ds>
 <button id=l1>Chép lệnh tìm 10 chuyện<small>Chưa biết làm gì thì bấm nút này trước. Nó tìm chuyện có thật rồi đưa 10 ý, bạn chọn một số.</small></button>
@@ -80,53 +80,47 @@ const sang=b=>{document.body.dataset.b=b;for(const x of $('buoc').children)x.tog
 async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));if(r.status===401&&p!=='/api/login'){$('login').hidden=false;throw Error('Cần đăng nhập')}if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
 $('lf').onsubmit=async e=>{e.preventDefault();try{await api('/api/login',{pw:$('pw').value});location.reload()}catch(x){$('pwE').textContent=x.message}}
 sang(1);if(!co){$('login').hidden=false;return}
-// ================= CHỦ ĐỀ =================
-const CD={dai:{
-'ChatGPT tự chọn':'',
-'Làm quán karaoke, quán rượu':'bắt đầu bằng bưng nước, lương cao bất thường, lún dần từng bước, đêm bị kiểm tra',
-'Va chạm xe máy rồi bỏ chạy':'không bằng lái, mười giây quyết định, camera, người bị thương',
-'Rút tiền hộ, nhận tiền hộ':'việc nhẹ mỗi lần vài nghìn tệ, hóa ra là tay chân của đường dây lừa đảo',
-'Cho mượn, bán thẻ ngân hàng':'giúp bạn nhận một khoản tiền, tài khoản bị khóa, công an tìm đến',
-'Làm thêm không giấy phép':'bạn bè bảo không ai kiểm tra đâu, ngày bị kiểm tra ai cũng biến mất',
-'Quá giờ làm, trượt môn':'làm hai ca kiếm tiền trả nợ, ngủ gật trên lớp, thư của trường',
-'Đồng hương lừa đồng hương':'giữ hộ hộ chiếu, tìm phòng hộ, vay nóng, người nói giọng quê mình',
-'Chủ quán quỵt lương':'làm ba tháng, chủ dọa báo cảnh sát, em có nên im lặng',
-'Trốn ra ngoài làm':'bỏ trường đi làm chui, tiền nhiều, ốm không dám vào viện',
-'Nợ tiền đi du học':'bố mẹ cầm sổ đỏ, con giấu chuyện nghỉ học, cả xóm tưởng giàu',
-'Yêu và bị lừa tình, lừa tiền':'quen trên mạng, mượn tiền, bí mật của người yêu',
-'Chuyện phòng trọ, ký túc xá':'mất tiền trong phòng, bạn cùng phòng lạ lùng, chủ nhà vào phòng khi vắng',
-'Giấu bố mẹ':'cuộc gọi video dựng cảnh, bố bất ngờ bay sang thăm',
-'Bị lừa trước ngày bay':'trung tâm ma, giấy báo nhập học giả, cả nhà đã làm cơm tiễn'},
-han:{
-'ChatGPT tự chọn':'',
-'Làm quán karaoke, quán rượu':'bị phát hiện một lần là có thể phải rời Hàn Quốc',
-'Chạy giao hàng bằng tài khoản người khác':'mượn tài khoản, tai nạn giữa đêm tuyết, không dám gọi cấp cứu',
-'Cho mượn thẻ, sổ ngân hàng':'việc nhẹ trên mạng, sổ bị dùng để lừa đảo',
-'Làm thêm không xin phép':'nông trại, nhà hàng, chủ không ký giấy',
-'Quỵt lương':'chủ khất từng tháng, bạn cùng làm bỏ cuộc hết',
-'Tiền bảo lãnh và nợ nần':'vay để chứng minh tài chính, lãi chạy từng ngày',
-'Bỏ trốn ra ngoài':'được rủ bỏ trường, sau đó không về được',
-'Đồng hương lừa đồng hương':'nhận tìm phòng, tìm việc hộ rồi biến mất',
-'Áp lực tiếng Hàn, trượt lớp':'giấu nhà việc bị đuổi học',
-'Mùa đông trong phòng trọ':'phòng bé, hàng xóm lạ, tiếng gõ tường mỗi đêm',
-'Yêu và bị lừa':'người yêu hoàn hảo, bí mật trong điện thoại',
-'Giấu bố mẹ':'cuộc gọi video dựng cảnh, mẹ gửi đồ ăn sang'}}
-const SO={dai:`- Làm thêm phải có giấy phép TRƯỚC khi đi làm. Trong kỳ học tối đa 20 giờ mỗi tuần.
-- Làm không giấy phép: phạt 30.000 đến 150.000 Đài tệ, còn có thể bị buộc rời Đài Loan (Luật Dịch vụ việc làm, điều 43 và 68). Chủ thuê người không phép: phạt 150.000 đến 750.000 Đài tệ.
-- Gây tai nạn có người bị thương rồi bỏ đi: 6 tháng đến 5 năm tù. Có người chết hoặc bị thương nặng: 1 đến 7 năm tù (Bộ luật Hình sự, điều 185-4).
-- Đưa tài khoản ngân hàng cho người khác dùng mà không có lý do chính đáng: cảnh sát cảnh cáo. Nếu nhận tiền, hoặc đưa từ 3 tài khoản: có thể tới 3 năm tù, phạt tới 1 triệu Đài tệ (Luật Phòng chống rửa tiền, điều 22).
-- Bị quỵt lương, bị ép làm: gọi đường dây 1955, có tiếng Việt.
-- Lương giờ tối thiểu 205 Đài tệ từ ngày 1/1/2027.
-- Chuyện quán rượu, karaoke: chỉ nói lỗi "làm không giấy phép". KHÔNG viết "cứ làm là bị trục xuất ngay".`,
-han:`- Làm thêm phải xin phép trước, chỉ làm đúng chỗ và đúng giờ được cho phép.
-- Karaoke, quán rượu có tiếp viên, giao hàng: du học sinh bị cấm làm, kể cả đã có giấy phép làm thêm.
-- Theo tiêu chuẩn Bộ Tư pháp Hàn Quốc công bố cuối tháng 10/2026: du học sinh làm giao hàng hoặc ngành giải trí về đêm, bị phát hiện một lần thì về nguyên tắc bị trục xuất hoặc có lệnh rời Hàn Quốc.
-- Làm việc ngoài phép: khung phạt tới 3 năm tù hoặc 30 triệu won.`}
-let nuoc='dai';const DEM={1:[28,32,210,240],1.5:[42,48,320,360],2:[56,64,430,480],3:[84,94,640,720]}
+// ================= CHỦ ĐỀ ĐA THỂ LOẠI =================
+const CD={
+xa_hoi:{
+'AI tự chọn chủ đề cuốn nhất':'',
+'Lừa đảo qua mạng, việc nhẹ lương cao':'nhắn tin làm nhiệm vụ, rút tiền hộ, cho mượn thẻ ngân hàng rồi dính vào đường dây',
+'Bí mật trong gia đình':'anh em chia tài sản, bố mẹ giấu bệnh, bí mật cũ bị lộ ngay trong bữa cơm',
+'Chuyện phòng trọ, bạn cùng phòng':'mất đồ trong phòng, camera ẩn, người ở ghép có thói quen kỳ lạ',
+'Tình yêu và cú lật mặt':'người yêu hoàn hảo nhưng mượn tiền liên tục, một tin nhắn thoại làm lộ sự thật',
+'Nợ nần và cái giá của sĩ diện':'vay nóng để khoe giàu, giấu bố mẹ, đến hạn trả nợ thì mọi chuyện vỡ lở',
+'Đồng nghiệp, công sở chơi xấu':'bị đổ lỗi làm mất hợp đồng, một file ghi âm thay đổi tất cả',
+'Hàng xóm và lời đồn':'một hiểu lầm nhỏ khiến cả xóm xôn xao, sự thật phía sau khiến ai cũng im lặng'},
+bi_an:{
+'AI tự chọn chuyện bí ẩn cuốn nhất':'',
+'Tiếng động lạ lúc 2 giờ sáng':'phòng trọ tầng trên rõ ràng không có ai thuê nhưng đêm nào cũng có tiếng kéo ghế',
+'Tin nhắn từ số điện thoại lạ':'người nhắn biết từng hành động của nhân vật trong nhà, cuối cùng lộ ra người quen bất ngờ',
+'Bức ảnh cũ có điểm bất thường':'chụp ảnh cùng bạn bè, phóng to nền phía sau thấy một chi tiết rợn người',
+'Vụ mất tích trong xóm nhỏ':'tất cả hàng xóm đều nói một câu giống nhau khi được hỏi về người cũ',
+'Căn phòng chủ nhà cấm mở':'những điều kỳ lạ xảy ra sau khi nhân vật lỡ nhìn qua khe cửa',
+'Chuyến xe đêm bất thường':'lên nhầm chuyến xe muộn, hành khách bên cạnh để lộ manh mối bất ngờ',
+'Bí mật chiếc điện thoại nhặt được':'nhặt được máy cũ, mở tin nhắn lên phát hiện một kế hoạch đang diễn ra'},
+hai:{
+'AI tự chọn chuyện hài cuốn nhất':'',
+'Ra mắt nhà người yêu gặp sự cố':'cố tỏ ra hoàn hảo nhưng mọi thứ đổ bể dây chuyền, phút cuối lật kèo duyên dáng',
+'Hiểu lầm tai hại vì tin nhắn':'gửi nhầm nhóm chat gia đình / công ty, càng giải thích càng rối',
+'Sĩ diện hão và cái kết bất ngờ':'nói quá lên để oai với bạn bè, không ngờ bị gọi kiểm chứng ngay tại chỗ',
+'Người hàng xóm nhiều chuyện':'đoán già đoán non chuyện nhà bên rồi tự tạo ra tình huống dở khóc dở cười',
+'Lỡ miệng nói xấu sau lưng':'tưởng người ta không hiểu tiếng hoặc không nghe thấy, hóa ra ngồi ngay sau'},
+xa_nha:{
+'AI tự chọn chuyện xa quê cuốn nhất':'',
+'Giấu bố mẹ chuyện khó khăn':'cuộc gọi video dựng cảnh mọi thứ đều ổn, bất ngờ gia đình biết sự thật',
+'Làm thêm, bị quỵt lương':'làm mấy tháng không được trả đủ, một quyết định ở phút chót',
+'Đồng hương lừa đồng hương':'tin người cùng quê giữ hộ giấy tờ, tìm việc hộ rồi phát hiện sự thật',
+'Nợ tiền đi làm xa':'gia đình vay mượn cho đi, áp lực kiếm tiền và bước ngoặt bất ngờ',
+'Đêm giao thừa một mình':'những người xa nhà gặp nhau tình cờ và một cuộc gọi khiến ai cũng lặng người'}}
+const TN_MAP={xa_hoi:'chuyện đời thường, drama xã hội – gia đình tại Việt Nam',bi_an:'chuyện bí ẩn, phá án hoặc kinh dị tâm lý gay cấn',hai:'chuyện hài hước, hiểu lầm đời thường có cú bẻ lái bất ngờ',xa_nha:'chuyện người Việt đi làm xa, xa quê hoặc du học'}
+const SO={xa_hoi:'Nếu có nhắc tới mức phạt, điều luật hay số liệu thực tế thì phải kiểm chứng bằng nguồn chính thức; không tra được thì bỏ con số cụ thể, chỉ kể theo tình huống.',bi_an:'Tạo không khí hồi hộp, manh mối logic; cú lật cuối phải có lời giải thích hợp lý, không máu me, không mê tín cực đoan.',hai:'Tập trung vào tình huống trớ trêu đời thường và đối thoại duyên dáng; cuối phim có cú bẻ lái hài hước.',xa_nha:'Nếu nhắc tới quy định pháp luật hoặc mức lương/phạt ở nước ngoài, phải kiểm chứng bằng nguồn chính thức; không tra được thì bỏ con số, không đoán.'}
+let nuoc='xa_hoi';const DEM={1:[28,32,210,240],1.5:[42,48,320,360],2:[56,64,430,480],3:[84,94,640,720]}
 const dsCD=()=>{$('dong').replaceChildren(...Object.keys(CD[nuoc]).map(k=>new Option(k,k)))}
-const datNuoc=k=>{nuoc=CD[k]?k:'dai';for(const b of $('nuoc').children)b.setAttribute('aria-pressed',b.dataset.k===nuoc);dsCD();luu()};for(const b of $('nuoc').children)b.onclick=()=>datNuoc(b.dataset.k)
-const TN=()=>nuoc==='dai'?'Đài Loan':'Hàn Quốc',LO=CT.loai();let DA=[]
-const de=()=>{const d=$('dong').value,m=CD[nuoc][d],y=$('y').value.trim();return `NƠI: người Việt đi du học ${TN()}\nCHỦ ĐỀ: ${m?d+' ('+m+')':'bạn tự chọn, ưu tiên chuyện nhiều người từng gặp nhưng ít ai dám kể'}${y?'\nÝ CỦA TÔI (bắt buộc dùng): '+y:''}${DA.length?'\nĐÃ LÀM RỒI, KHÔNG LẶP LẠI: '+DA.slice(0,25).join('; '):''}`}
+const datNuoc=k=>{nuoc=CD[k]?k:'xa_hoi';for(const b of $('nuoc').children)b.setAttribute('aria-pressed',b.dataset.k===nuoc);dsCD();luu()};for(const b of $('nuoc').children)b.onclick=()=>datNuoc(b.dataset.k)
+const TN=()=>TN_MAP[nuoc]||TN_MAP.xa_hoi,LO=CT.loai();let DA=[]
+const de=()=>{const d=$('dong').value,m=CD[nuoc][d],y=$('y').value.trim();return `THỂ LOẠI: ${TN()}\nCHỦ ĐỀ: ${m?d+' ('+m+')':'bạn tự chọn, ưu tiên chuyện lạ, dễ gây tò mò mạnh nhưng nghe là tin ngay'}${y?'\nÝ CỦA TÔI (bắt buộc dùng): '+y:''}${DA.length?'\nĐÃ LÀM RỒI, KHÔNG LẶP LẠI: '+DA.slice(0,25).join('; '):''}`}
 const RO=`RÕ CHUYỆN (quan trọng nhất, hơn cả gay cấn)
 Người xem đang lướt điện thoại, chỉ nghe MỘT lần. Không hiểu trong 5 giây là họ lướt.
 1. Ba câu đầu phải nói thẳng bằng lời: AI, đang làm GÌ, Ở ĐÂU, vì sao nguy hiểm.
@@ -163,9 +157,7 @@ const CAM=`GIỚI HẠN (để kênh không bị khóa và không hại ai)
 - Không tả cảnh gợi dục, không chê bai con gái đi làm quán. Mọi nhân vật từ 20 tuổi trở lên.
 - Không máu me, không tự làm hại bản thân, không chỉ cách trốn luật hay cách lừa người.
 - Không nói xấu cả một dân tộc hay một vùng.`
-const luat=()=>`SỐ LIỆU ĐƯỢC PHÉP DÙNG (đã đối chiếu ngày 30/12/2026)
-${SO[nuoc]}
-Ngoài các dòng trên, muốn đưa thêm mức phạt, điều luật hay con số nào thì phải tra mạng ở trang chính thức. Không tra được thì bỏ, đừng đoán.`
+const luat=()=>`LƯU Ý THỂ LOẠI & SỐ LIỆU\n- ${SO[nuoc]||SO.xa_hoi}`
 const DANG=()=>`CÁCH VIẾT ĐỂ MÁY DỰNG PHIM ĐỌC ĐƯỢC (sai một dấu là hỏng hình)
 Đầu kịch bản:
 TÊN: tên phim, 3 đến 6 chữ
@@ -214,29 +206,27 @@ CẢNH: Nhà vệ sinh, đêm
 KỂ: Đúng lúc đó, mẹ gọi. | GỌI: Mẹ (cười); Linh (buồn)
 Mẹ (cười): Làm tiệm bánh có mệt không con?
 Linh (khóc): Không mẹ ạ. Thơm lắm.`
-const lenh1=()=>`Bạn là người săn chuyện cho kênh TikTok kể chuyện du học sinh Việt. Hãy tìm 10 chuyện đời thường, có thật trong xã hội, gây tò mò mạnh.
+const lenh1=()=>`Bạn là biên kịch săn ý tưởng cho kênh TikTok kể chuyện (${TN()}). Hãy gợi ý 10 câu chuyện gây tò mò mạnh ngay từ câu đầu tiên.
 
 ${de()}
 
 CÁCH LÀM
-- Nếu có tìm kiếm mạng: tìm tin trong 3 năm gần đây về du học sinh và người Việt ở ${TN()} (báo Việt, báo ${nuoc==='dai'?'Đài Loan':'Hàn Quốc'}, thông báo của cơ quan nhà nước), kèm link từng ý. Không tìm được mạng thì ghi rõ "chưa kiểm chứng", không bịa link.
-- Mỗi ý sửa thành chuyện hư cấu: đổi tên, đổi nơi, đổi tình tiết để không nhận ra người thật.
-- 10 ý phải khác nhau: tiền, việc làm, luật, bạn bè, tình cảm, gia đình, nhà trọ.
+- Mỗi ý là chuyện hư cấu lấy cảm hứng từ tình huống đời thực hoặc bí ẩn hấp dẫn; đổi tên, đổi nơi, không nêu tên người/tổ chức có thật.
+- 10 ý phải đa dạng hoàn toàn về bối cảnh, nhân vật và kiểu cú lật.
 
 ${RO}\n\n${HON}
 
 ${CAM}
 
-VIẾT MỖI Ý ĐÚNG 6 DÒNG:
+VIẾT MỖI Ý ĐÚNG 5 DÒNG:
 Số. Tên phim
 Câu mở đầu: đúng câu đầu tiên người xem nghe
 Chuyện: 2 câu
 Cú lật: 1 câu
-Người xem học được: 1 câu
-Nguồn: link, hoặc "chưa kiểm chứng"
+Điểm khiến người xem bình luận: 1 câu
 
 Cuối cùng chấm điểm tò mò từng ý trên 10, chỉ ra 3 ý mạnh nhất và lý do. Rồi hỏi tôi chọn số nào.`
-const lenh2=()=>{const[a,b,c,d]=DEM[$('dai').value];return `Bạn là biên kịch phim ngắn TikTok chuyên chuyện có thật trong xã hội. Hãy viết MỘT kịch bản hoàn chỉnh. Nếu ở trên tôi đã chọn một ý trong danh sách thì viết đúng ý đó.
+const lenh2=()=>{const[a,b,c,d]=DEM[$('dai').value];return `Bạn là biên kịch phim ngắn TikTok chuyên ${TN()}. Hãy viết MỘT kịch bản hoàn chỉnh. Nếu ở trên tôi đã chọn một ý trong danh sách thì viết đúng ý đó.
 
 ${de()}
 ĐỘ DÀI: ${a} đến ${b} câu (tính cả KỂ và lời thoại), tổng ${c} đến ${d} chữ. Khoảng một phần ba là lời thoại và tin nhắn.
@@ -310,7 +300,7 @@ async function dsphim(){try{if(!window.dsUrl)await new Promise(r=>addEventListen
  const t=el('div');t.append(el('h4','',i.title),el('small','',ph(i.seconds)+(i.at?' · '+new Date(i.at).toLocaleDateString('vi-VN'):'')));const h=el('div','hang'),a=el('a','nut chinh','Lưu vào máy');a.href=g+'/tai';h.append(a);t.append(h);if(i.cau_mat_tieng.length){const q=el('p','','Câu bị mất tiếng, cần dựng lại: '+i.cau_mat_tieng.join(' / '));q.style.cssText='color:#b3131f;font-weight:600';t.append(q)}
  const d=el('details');d.append(el('summary','','Thêm'));if(i.bai){const q=el('div','baichu',i.bai),c=el('button','nho','Chép bài đăng');c.onclick=()=>chep(i.bai);d.append(q,c)}const cr=i.doc_chua_ro.filter(x=>!i.cau_mat_tieng.includes(x));if(cr.length)d.append(el('p','','Nên nghe lại: '+cr.join(' / ')));const h2=el('div','hang'),N=(n,f)=>{const x=el('button','',n);x.onclick=f;h2.append(x)}
  N('Lưu ảnh bìa',()=>luuVeMay(g+'/bia'));N('Mở kịch bản',()=>{if(!$('kb').value.trim()||confirm('Thay kịch bản đang có?')){$('kb').value=i.script;tt=0;doclai();sang(2)}});N('Xóa phim',async()=>{if(confirm('Xóa phim '+i.title+'? Không lấy lại được.')){await api('/api/dt/xoa',{id:i.id});dsphim()}});d.append(h2);t.append(d);r.append(b,t);D.append(r)}}catch(e){$('ds').textContent=e.message}}
-;(async()=>{let s={};try{s=JSON.parse(localStorage.getItem('dtweb')||'{}')}catch{}nuoc=CD[s.nuoc]?s.nuoc:'dai';for(const b of $('nuoc').children)b.setAttribute('aria-pressed',b.dataset.k===nuoc);dsCD();for(const k of['dong','y','dai','nhac'])if(s[k])$(k).value=s[k];if(!$('dong').value)$('dong').selectedIndex=0;if(!$('dai').value)$('dai').value=1.5
+;(async()=>{let s={};try{s=JSON.parse(localStorage.getItem('dtweb')||'{}')}catch{}nuoc=CD[s.nuoc]?s.nuoc:'xa_hoi';for(const b of $('nuoc').children)b.setAttribute('aria-pressed',b.dataset.k===nuoc);dsCD();for(const k of['dong','y','dai','nhac'])if(s[k])$(k).value=s[k];if(!$('dong').value)$('dong').selectedIndex=0;if(!$('dai').value)$('dai').value=1.5
  dsphim();const j=localStorage.getItem('dtjob');if(j)theo(j);if(s.kb&&!/^TÊN: Cầu thang thoát hiểm\n/.test(s.kb)){$('kb').value=s.kb;await doclai()}else{await doclai();G.fillStyle='#17130f';G.fillRect(0,0,1080,1920);$('dem').textContent='Chưa có kịch bản. Dán kịch bản vào ô trên.'}})().catch(e=>noi(e.message))
 })()
 </script></html>

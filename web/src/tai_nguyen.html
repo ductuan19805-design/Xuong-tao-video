@@ -1,0 +1,299 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kho tài nguyên – Xưởng Kể Chuyện</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#17130f">
+<style>
+@font-face{font-family:T;src:url(/kc/chu.ttf);font-weight:100 900;font-display:swap}
+:root{--den:#17130f;--giay:#f6eee0;--the:#fffaf1;--do:#c8202c;--vang:#ffd93b;--phu:#62584e;--vien:#e2d5c0;--xanh:#1d6f42}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--giay);color:var(--den);font:500 16px/1.55 T,-apple-system,'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+#login{position:fixed;inset:0;background:var(--den);display:grid;place-items:center;z-index:60;padding:20px}
+#login form{background:var(--the);border-radius:20px;padding:26px;width:min(100%,380px)}
+#login input{width:100%;border:1.5px solid var(--vien);border-radius:12px;background:#fff;padding:12px;font:inherit}
+#login button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:12px;background:var(--do);color:#fff;font:800 16px inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 44px}
+.dau{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dau h1{margin:0;font-size:24px;font-weight:900}
+.dau p{margin:3px 0 0;color:var(--phu);font-size:14.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1.5px solid var(--vien);background:var(--the);color:var(--den);border-radius:12px;padding:10px 16px;min-height:46px;font:700 15px inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--den);color:var(--vang);border-color:var(--den)}
+.luoi{display:grid;gap:18px}@media(min-width:920px){.luoi.hai{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:var(--the);border:1.5px solid var(--vien);border-radius:18px;padding:20px}
+.card h2{margin:0 0 6px;font-size:19px;font-weight:900}
+.card h3{margin:16px 0 6px;font-size:15px;font-weight:800}
+.mo{color:var(--phu);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+input[type=text],input[type=search],input[type=file],select{width:100%;border:1.5px solid var(--vien);border-radius:12px;background:#fff;padding:11px 12px;font:inherit;font-size:15.5px}
+button.btn{border:1.5px solid var(--den);background:#fff;color:var(--den);border-radius:12px;padding:10px 16px;min-height:46px;font:700 15px inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.btn.chinh{background:var(--do);border-color:var(--do);color:#fff}
+button.btn.toi{background:var(--den);border-color:var(--den);color:var(--vang)}
+button.btn:disabled{opacity:.45;cursor:default}
+.hang{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.canhbao{background:#fff3d6;border-left:4px solid #d98200;border-radius:10px;padding:10px 12px;font-size:13.8px;color:#5a3b06;margin:10px 0}
+.loi{color:var(--do);font-weight:700;font-size:14px;margin-top:8px}
+.ok{color:var(--xanh);font-weight:700;font-size:14px;margin-top:8px}
+.ds{display:grid;gap:8px;margin-top:12px}
+.dong{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:10px 12px}
+.dong b{font-size:15px}
+.dong small{color:var(--phu);font-size:13px;display:block}
+.dong .trai{flex:1;min-width:160px}
+.dong audio{height:36px;max-width:100%;flex:1 1 220px}
+.xoa{border:1px solid #e5b8b8;background:#fff5f5;color:#b3131f;border-radius:9px;min-width:36px;min-height:36px;font-weight:800;cursor:pointer}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:#efe3ce;font-size:13px;font-weight:700;margin:3px 4px 3px 0}
+.pa-dong{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:11px;padding:8px 12px}
+.pa-dong .k{font-weight:800}.pa-dong .v{color:var(--xanh);font-weight:700}
+@media(max-width:760px){main{padding:14px 12px 28px}.pa-dong{grid-template-columns:1fr auto}.pa-dong .v{grid-column:1}}
+</style></head><body>
+<div id="login" hidden><form id="lf"><h2>Kho tài nguyên</h2><p class="mo">Nhập mật khẩu để quản lý giọng đọc, nhạc nền và từ điển.</p><input id="pw" type="password" autocomplete="current-password" aria-label="Mật khẩu"><button type="submit">Vào</button><div class="loi" id="pwE"></div></form></div>
+
+<main id="app" hidden>
+  <div class="dau">
+    <div>
+      <h1>Kho tài nguyên &amp; Cài đặt chung</h1>
+      <p>Quản lý giọng đọc, nhạc nền, từ điển phát âm và thông tin kênh dùng chung cho toàn bộ xưởng.</p>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="giong" aria-selected="true">Giọng đọc &amp; Clone</button>
+    <button role="tab" data-t="nhac" aria-selected="false">Nhạc nền</button>
+    <button role="tab" data-t="tudien" aria-selected="false">Từ điển phát âm</button>
+    <button role="tab" data-t="kenh" aria-selected="false">Thương hiệu kênh</button>
+  </div>
+
+  <!-- TAB GIỌNG ĐỌC -->
+  <section id="tab-giong" class="luoi hai">
+    <div class="card">
+      <h2>Nghe thử các giọng đọc</h2>
+      <p class="mo">Dùng chung cho các máy dựng VieNeu-TTS. Nếu chưa có bản nghe thử, bấm tạo 1 lần (GitHub Actions chạy khoảng 10–20 phút).</p>
+      <div id="ntList"><p class="mo">Đang tải…</p></div>
+      <div class="hang">
+        <button class="btn toi" id="ntBtn" type="button">Tạo / cập nhật bản nghe thử</button>
+      </div>
+      <h3>Giọng đã nhận diện trong xưởng</h3>
+      <div id="gList" class="mo">Đang tải…</div>
+    </div>
+    <div class="card">
+      <h2>Thêm giọng riêng (Clone giọng)</h2>
+      <p class="mo">Ghi âm 10–15 giây đọc rõ ràng, phòng yên tĩnh (m4a, mp3, wav), đặt tên rồi tải lên.</p>
+      <div class="canhbao">Nếu kho GitHub của bạn đang để <b>Public</b>, file ghi âm tải lên sẽ công khai. Chỉ tải lên giọng của chính bạn hoặc người đã đồng ý.</div>
+      <label for="gName">Tên giọng</label>
+      <input type="text" id="gName" placeholder="Ví dụ: Giong ke tram">
+      <label for="gFile">File ghi âm (10–15 giây, dưới 4 MB)</label>
+      <input type="file" id="gFile" accept="audio/*,.m4a,.mp3,.wav">
+      <div class="hang">
+        <button class="btn chinh" id="gUp" type="button">Lưu giọng lên xưởng</button>
+      </div>
+      <div id="gMsg"></div>
+      <h3>Giọng clone đang có</h3>
+      <div id="cList" class="mo">Đang tải…</div>
+    </div>
+  </section>
+
+  <!-- TAB NHẠC NỀN -->
+  <section id="tab-nhac" class="luoi hai" hidden>
+    <div class="card">
+      <h2>Nhạc nền hiện có</h2>
+      <p class="mo">Nghe thử trực tiếp. Các bài bạn tải lên sẽ tự động xuất hiện để chọn khi dựng video.</p>
+      <div id="nhacList" class="ds"><p class="mo">Đang tải…</p></div>
+    </div>
+    <div class="card">
+      <h2>Tải nhạc nền mới</h2>
+      <p class="mo">Dùng nhạc không bản quyền (YouTube Audio Library, Pixabay Music, nhạc tự soạn…) cho từng cảm xúc: kinh dị, hồi hộp, hài hước, buồn, nhẹ nhàng.</p>
+      <label for="nhacFile">Chọn file nhạc (mp3, m4a, aac, wav, ogg — tối đa 14 MB)</label>
+      <input type="file" id="nhacFile" accept="audio/*">
+      <label for="nhacTen">Tên bài nhạc</label>
+      <input type="text" id="nhacTen" placeholder="Ví dụ: Kinh di rùng rợn">
+      <label for="nhacNguon">Ghi chú / nguồn nhạc (không bắt buộc)</label>
+      <input type="text" id="nhacNguon" placeholder="Ví dụ: Pixabay Music - miễn phí">
+      <div class="hang">
+        <button class="btn chinh" id="nhacUp" type="button">Tải nhạc lên</button>
+      </div>
+      <div id="nhacMsg"></div>
+    </div>
+  </section>
+
+  <!-- TAB TỪ ĐIỂN PHÁT ÂM -->
+  <section id="tab-tudien" class="luoi hai" hidden>
+    <div class="card">
+      <h2>Thêm từ sửa phát âm</h2>
+      <p class="mo">Chỉ đổi cách giọng AI đọc — chữ phụ đề trên màn hình vẫn giữ nguyên. Rất hữu ích cho tên riêng, tiếng Anh, từ viết tắt.</p>
+      <label for="paK">Chữ gốc trong kịch bản</label>
+      <input type="text" id="paK" placeholder="Ví dụ: TikTok, CEO, Halloween">
+      <label for="paV">Cách đọc tiếng Việt</label>
+      <input type="text" id="paV" placeholder="Ví dụ: Tích Tốc, Xi I Ô, Ha Lô Uyn">
+      <div class="hang">
+        <button class="btn chinh" id="paAdd" type="button">Thêm vào từ điển</button>
+      </div>
+      <div id="paMsg"></div>
+    </div>
+    <div class="card">
+      <h2>Danh sách từ điển (<span id="paDem">0</span>)</h2>
+      <input type="search" id="paQ" placeholder="Tìm nhanh từ gốc hoặc cách đọc…">
+      <div id="paList" class="ds" style="max-height:60vh;overflow:auto"></div>
+    </div>
+  </section>
+
+  <!-- TAB THƯƠNG HIỆU KÊNH -->
+  <section id="tab-kenh" class="luoi" hidden>
+    <div class="card" style="max-width:680px">
+      <h2>Thông tin kênh mặc định (lưu trên máy này)</h2>
+      <p class="mo">Để trống nếu chưa muốn gắn tên kênh cố định. Khi bạn điền vào đây, các trang dựng video sẽ ưu tiên dùng làm tên kênh và dòng ghi chú mặc định.</p>
+      <label for="bKenh">Tên kênh (hiện cuối video hoặc dưới khung)</label>
+      <input type="text" id="bKenh" placeholder="Ví dụ: Góc Kể Chuyện Đêm (hoặc để trống)">
+      <label for="bGhiChu">Dòng ghi chú nhỏ mặc định</label>
+      <input type="text" id="bGhiChu" placeholder="Ví dụ: Nhân vật và câu chuyện được hư cấu">
+      <label for="bLienHe">Liên hệ / CTA (nếu dùng trang Vẽ tay hoặc bài đăng)</label>
+      <input type="text" id="bLienHe" placeholder="Ví dụ: Theo dõi kênh để nghe tập mới mỗi tối">
+      <div class="hang">
+        <button class="btn chinh" id="bLuu" type="button">Lưu cài đặt</button>
+        <button class="btn" id="bXoa" type="button">Đặt về trung tính</button>
+      </div>
+      <div id="bMsg"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const bd=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+async function api(p,b){
+  const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{})
+  const d=await r.json().catch(()=>({}))
+  if(r.status===401&&p!=='/api/login'){$('login').hidden=false;$('app').hidden=true;throw Error('Cần đăng nhập')}
+  if(!r.ok)throw Error(d.error||'Lỗi '+r.status)
+  return d
+}
+$('lf').onsubmit=async e=>{e.preventDefault();$('pwE').textContent='';try{await api('/api/login',{pw:$('pw').value});location.reload()}catch(x){$('pwE').textContent=x.message}}
+
+const TABS=['giong','nhac','tudien','kenh']
+for(const b of document.querySelectorAll('.tabs button')){
+  b.onclick=()=>{
+    const t=b.dataset.t
+    for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',String(x===b))
+    for(const k of TABS)$('tab-'+k).hidden=k!==t
+  }
+}
+
+// ---- Giọng đọc
+let ntPoll=null
+async function loadGiong(){
+  try{
+    const g=await api('/api/giong')
+    $('gList').innerHTML=g.voices&&g.voices.length?g.voices.map(v=>`<span class="chip">${esc(v)}</span>`).join(''):'Danh sách đầy đủ sẽ hiện sau khi xưởng chạy xong 1 video hoặc 1 bản nghe thử.'
+    $('cList').innerHTML=g.clones&&g.clones.length?g.clones.map(c=>`<span class="chip">${esc(c)}</span>`).join(''):'Chưa có giọng clone nào.'
+  }catch(e){$('gList').textContent=e.message}
+}
+async function loadNt(){
+  try{
+    const j=await api('/api/nghethu')
+    if(j.running){
+      $('ntList').innerHTML='<div class="canhbao">GitHub Actions đang tạo bản nghe thử các giọng… bạn có thể đóng trang, lát mở lại.</div>'
+      $('ntBtn').disabled=true;clearTimeout(ntPoll);ntPoll=setTimeout(loadNt,20000);return
+    }
+    $('ntBtn').disabled=false
+    if(!j.items||!j.items.length){$('ntList').innerHTML='<p class="mo">Chưa có bản nghe thử. Bấm nút bên dưới để tạo 1 lần.</p>';return}
+    $('ntList').innerHTML='<div class="ds">'+j.items.map(it=>{
+      const ten=it.label.startsWith('clone:')?'Giọng riêng: '+it.label.slice(6).replace(/\.[^.]+$/,'').replace(/_/g,' '):it.label
+      return `<div class="dong"><div class="trai"><b>${esc(ten)}</b></div><audio controls preload="none" src="/a/giong/${it.id}"></audio></div>`
+    }).join('')+'</div>'
+  }catch(e){$('ntList').innerHTML=`<p class="loi">${esc(e.message)}</p>`}
+}
+$('ntBtn').onclick=async()=>{
+  $('ntBtn').disabled=true
+  try{await api('/api/nghethu',{});setTimeout(loadNt,3500)}catch(e){alert(e.message);$('ntBtn').disabled=false}
+}
+$('gUp').onclick=async()=>{
+  const f=$('gFile').files[0],name=$('gName').value.trim()
+  if(!f||!name)return $('gMsg').innerHTML='<p class="loi">Nhập tên giọng và chọn file ghi âm trước.</p>'
+  if(f.size>4e6)return $('gMsg').innerHTML='<p class="loi">File quá lớn (tối đa 4 MB, nên ghi âm 10–15 giây).</p>'
+  if(!confirm('Lưu file ghi âm này lên kho GitHub của bạn?'))return
+  $('gUp').disabled=true;$('gMsg').innerHTML='<p class="mo">Đang tải lên…</p>'
+  try{
+    const buf=new Uint8Array(await f.arrayBuffer());let bin=''
+    for(let i=0;i<buf.length;i+=0x8000)bin+=String.fromCharCode(...buf.subarray(i,i+0x8000))
+    const ext=(f.name.split('.').pop()||'m4a').toLowerCase()
+    const j=await api('/api/giong',{name,b64:btoa(bin),ext})
+    $('gMsg').innerHTML=`<p class="ok">Đã lưu giọng: ${esc(j.file)}</p>`;$('gName').value='';$('gFile').value='';loadGiong()
+  }catch(e){$('gMsg').innerHTML=`<p class="loi">${esc(e.message)}</p>`}
+  $('gUp').disabled=false
+}
+
+// ---- Nhạc nền
+async function loadNhac(){
+  try{
+    const {list}=await api('/api/nhac')
+    if(!list||!list.length){$('nhacList').innerHTML='<p class="mo">Chưa có bài nhạc nào.</p>';return}
+    $('nhacList').innerHTML=list.map(n=>`<div class="dong">
+      <div class="trai"><b>${esc(n.ten)}</b><small>${esc(n.mo_ta||n.file)} · mã: <code>${esc(n.key)}</code></small></div>
+      <audio controls preload="none" src="/a/nhac/${esc(n.file)}"></audio>
+    </div>`).join('')
+  }catch(e){$('nhacList').innerHTML=`<p class="loi">${esc(e.message)}</p>`}
+}
+$('nhacUp').onclick=async()=>{
+  const f=$('nhacFile').files[0],ten=$('nhacTen').value.trim()
+  if(!f)return $('nhacMsg').innerHTML='<p class="loi">Chọn file nhạc trước.</p>'
+  if(!ten)return $('nhacMsg').innerHTML='<p class="loi">Đặt tên cho bài nhạc.</p>'
+  if(f.size>14e6)return $('nhacMsg').innerHTML='<p class="loi">File quá lớn (tối đa 14 MB).</p>'
+  $('nhacUp').disabled=true;$('nhacMsg').innerHTML='<p class="mo">Đang tải lên…</p>'
+  try{
+    const buf=new Uint8Array(await f.arrayBuffer());let bin=''
+    for(let i=0;i<buf.length;i+=0x8000)bin+=String.fromCharCode(...buf.subarray(i,i+0x8000))
+    const ext=(f.name.split('.').pop()||'').toLowerCase()
+    await api('/api/nhac',{b64:btoa(bin),ext,ten,nguon:$('nhacNguon').value.trim()})
+    $('nhacMsg').innerHTML='<p class="ok">Đã tải bài nhạc lên xưởng!</p>';$('nhacFile').value='';$('nhacTen').value='';$('nhacNguon').value='';loadNhac()
+  }catch(e){$('nhacMsg').innerHTML=`<p class="loi">${esc(e.message)}</p>`}
+  $('nhacUp').disabled=false
+}
+
+// ---- Từ điển phát âm
+let PA={}
+function vePA(){
+  const q=bd($('paQ').value.trim()),keys=Object.keys(PA).filter(k=>!q||bd(k+' '+PA[k]).includes(q)).sort((a,b)=>a.localeCompare(b))
+  $('paDem').textContent=keys.length
+  $('paList').innerHTML=keys.slice(0,300).map(k=>`<div class="pa-dong"><span class="k">${esc(k)}</span><span class="v">→ ${esc(PA[k])}</span><button class="xoa" type="button" data-k="${esc(k)}" title="Xóa">×</button></div>`).join('')||'<p class="mo">Không có từ nào khớp.</p>'
+  for(const b of $('paList').querySelectorAll('.xoa'))b.onclick=async()=>{
+    const k=b.dataset.k;if(!confirm(`Xóa "${k}" khỏi từ điển?`))return
+    try{const j=await api('/api/phatam',{remove:[k]});PA=j.map;vePA()}catch(e){alert(e.message)}
+  }
+}
+async function loadPA(){try{PA=await api('/api/phatam');vePA()}catch(e){$('paList').innerHTML=`<p class="loi">${esc(e.message)}</p>`}}
+$('paQ').oninput=vePA
+$('paAdd').onclick=async()=>{
+  const k=$('paK').value.trim(),v=$('paV').value.trim()
+  if(!k||!v)return $('paMsg').innerHTML='<p class="loi">Nhập đủ cả chữ gốc và cách đọc.</p>'
+  $('paAdd').disabled=true;$('paMsg').innerHTML='<p class="mo">Đang lưu…</p>'
+  try{
+    const j=await api('/api/phatam',{add:{[k]:v}});PA=j.map;vePA()
+    $('paK').value='';$('paV').value='';$('paMsg').innerHTML='<p class="ok">Đã lưu vào từ điển toàn xưởng.</p>'
+  }catch(e){$('paMsg').innerHTML=`<p class="loi">${esc(e.message)}</p>`}
+  $('paAdd').disabled=false
+}
+
+// ---- Thương hiệu kênh (localStorage)
+function loadBrand(){
+  $('bKenh').value=localStorage.getItem('xtv_kenh')||''
+  $('bGhiChu').value=localStorage.getItem('xtv_ghichu')||'Nhân vật và câu chuyện được hư cấu'
+  $('bLienHe').value=localStorage.getItem('hdvt_contact')||''
+}
+$('bLuu').onclick=()=>{
+  localStorage.setItem('xtv_kenh',$('bKenh').value.trim())
+  localStorage.setItem('xtv_ghichu',$('bGhiChu').value.trim())
+  localStorage.setItem('hdvt_contact',$('bLienHe').value.trim())
+  $('bMsg').innerHTML='<p class="ok">Đã lưu thông tin kênh mặc định.</p>'
+}
+$('bXoa').onclick=()=>{
+  localStorage.removeItem('xtv_kenh');localStorage.removeItem('xtv_ghichu');localStorage.removeItem('hdvt_contact')
+  loadBrand();$('bMsg').innerHTML='<p class="ok">Đã đặt lại về chế độ trung tính.</p>'
+}
+
+async function start(){
+  try{await api('/api/me')}catch{return}
+  $('login').hidden=true;$('app').hidden=false
+  loadBrand();loadGiong();loadNt();loadNhac();loadPA()
+}
+start()
+})()
+</script>
+</body></html>

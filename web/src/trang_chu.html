@@ -1,0 +1,209 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xưởng Kể Chuyện</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#17130f">
+<style>
+@font-face{font-family:T;src:url(/kc/chu.ttf);font-weight:100 900;font-display:swap}
+:root{--den:#17130f;--giay:#f6eee0;--the:#fffaf1;--do:#c8202c;--vang:#ffd93b;--phu:#62584e;--vien:#e2d5c0;--xanh:#1d6f42}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--giay);color:var(--den);font:500 16px/1.55 T,-apple-system,'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+#login{position:fixed;inset:0;background:var(--den);display:grid;place-items:center;z-index:60;padding:20px}
+#login form{background:var(--the);border-radius:20px;padding:26px;width:min(100%,380px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#login h2{margin:0 0 6px;font-size:22px;font-weight:900}#login p{margin:0 0 14px;color:var(--phu);font-size:14px}
+#login input{width:100%;border:1.5px solid var(--vien);border-radius:12px;background:#fff;padding:12px 14px;font:inherit;font-size:16px}
+#login button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:13px;background:var(--do);color:#fff;font:800 16px inherit;cursor:pointer}
+.loi{color:var(--do);font-weight:700;margin-top:10px;min-height:20px}
+
+main{max-width:1280px;margin:0 auto;padding:22px 18px 44px}
+.hero{background:linear-gradient(135deg,#17130f 0%,#2b221a 100%);color:#f6eee0;border-radius:22px;padding:24px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:900;color:var(--vang);letter-spacing:-.01em}
+.hero p{margin:0;color:#d6cab7;font-size:15px;max-width:620px}
+.hero-nut{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:13px;font-weight:800;font-size:14.5px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.nut-vang{background:var(--vang);color:var(--den)}
+.nut-vien{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
+.nut:hover{filter:brightness(.95)}
+.trang-thai{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.1);color:#f1e8d8}
+.badge i{width:7px;height:7px;border-radius:50%;background:#56d38a;display:inline-block}
+.badge.tat i{background:#9b8f80}
+
+.nhom{margin-bottom:28px}
+.nhom-dau{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.nhom h2{margin:0;font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.nhom .mo{margin:0;color:var(--phu);font-size:14px}
+
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.the{background:var(--the);border:1.5px solid var(--vien);border-radius:18px;padding:18px;text-decoration:none;color:var(--den);display:flex;flex-direction:column;gap:8px;transition:transform .14s,border-color .14s,box-shadow .14s;position:relative}
+.the:hover{transform:translateY(-2px);border-color:var(--den);box-shadow:0 8px 24px rgba(23,19,15,.08)}
+.the-dau{display:flex;align-items:center;gap:12px}
+.the-ic{width:44px;height:44px;border-radius:13px;background:#efe3ce;color:var(--den);display:grid;place-items:center;flex:none}
+.the.chinh .the-ic{background:var(--den);color:var(--vang)}
+.the-ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.the h3{margin:0;font-size:17px;font-weight:900;line-height:1.25}
+.the p{margin:0;color:var(--phu);font-size:13.8px;line-height:1.45;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:#f1e6d2;color:#4f453b}
+.tag.do{background:#fde5e3;color:#a81822}
+.tag.xanh{background:#e1f3e8;color:#175a35}
+.the-mo{border-style:dashed;background:rgba(255,250,241,.55);cursor:default}
+.the-mo:hover{transform:none;border-color:var(--vien);box-shadow:none}
+
+.ganday{background:var(--the);border:1.5px solid var(--vien);border-radius:18px;padding:18px}
+.ds-phim{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:12px}
+.item{display:grid;grid-template-columns:68px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:14px;padding:10px}
+.item img{width:68px;aspect-ratio:9/16;object-fit:cover;border-radius:9px;background:#17130f;display:block}
+.item .thongtin{min-width:0}
+.item b{display:block;font-size:14.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{display:block;color:var(--phu);font-size:12.5px;margin:2px 0 6px}
+.item .hang{display:flex;gap:6px;flex-wrap:wrap}
+.item a{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;text-decoration:none;border:1px solid var(--vien);color:var(--den);background:#fbf6ec}
+.item a.xem{background:var(--den);color:var(--vang);border-color:var(--den)}
+
+@media(max-width:760px){
+ main{padding:14px 14px 28px}
+ .hero{padding:18px 16px;border-radius:18px}
+ .hero h1{font-size:22px}
+ .luoi{grid-template-columns:1fr}
+}
+</style></head><body>
+<div id="login" hidden>
+  <form id="lf">
+    <h2>Xưởng Kể Chuyện</h2>
+    <p>Nhập mật khẩu để vào xưởng dựng video của bạn.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu">
+    <button type="submit">Vào xưởng</button>
+    <div class="loi" id="pwE"></div>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <section class="hero">
+    <div>
+      <h1>Xưởng Kể Chuyện</h1>
+      <p>Chọn phong cách dựng video bên dưới. Kịch bản đa thể loại: đời thường, drama, hài hước, kinh dị, bí ẩn, cổ tích hay truyện dài nhiều tập.</p>
+      <div class="trang-thai" id="tt"></div>
+    </div>
+    <div class="hero-nut">
+      <a class="nut nut-vang" href="/tai-nguyen">Giọng đọc · Nhạc nền · Từ điển</a>
+      <a class="nut nut-vien" href="/anime">Dựng phim nhanh</a>
+    </div>
+  </section>
+
+  <section class="nhom">
+    <div class="nhom-dau">
+      <h2>Kể chuyện &amp; Hoạt hình</h2>
+      <p class="mo">Dán kịch bản chữ → tự đọc giọng tiếng Việt, vẽ cảnh, phụ đề &amp; xuất MP4</p>
+    </div>
+    <div class="luoi">
+      <a class="the chinh" href="/anime">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.1 6.9 19l1.2-5.7L3.8 9.4l5.8-.6z"/></svg></div><h3>Phim Anime 3D</h3></div>
+        <p>1 người kể, nhiều vai đối thoại, cổ tích hoặc dán truyện viết thường. AI tự vẽ thêm đồ vật/bối cảnh còn thiếu.</p>
+        <div class="tags"><span class="tag do">Dọc 9:16</span><span class="tag">1–8 phút</span><span class="tag xanh">Dựng nhanh song song</span></div>
+      </a>
+      <a class="the chinh" href="/doi-that">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><path d="M12 3.5L21 19.5H3z"/><path d="M12 10v4.5M12 17v.2"/></svg></div><h3>Đời thật &amp; Gay cấn</h3></div>
+        <p>Kể chuyện drama, bí ẩn, phá án, tin nhắn &amp; cuộc gọi chia màn hình kèm hiệu ứng âm thanh kịch tính.</p>
+        <div class="tags"><span class="tag do">Dọc 9:16</span><span class="tag">1–4 phút</span><span class="tag">Nhịp nhanh, cuốn</span></div>
+      </a>
+      <a class="the chinh" href="/kich-tinh">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9l1-4 15-1 .5 3.5zM9 5l2 4M14 4.6l2 4"/></svg></div><h3>Kịch tính nhiều tập</h3></div>
+        <p>Phim dài nhiều tập (gia đình, trọng sinh, tổng tài, kinh dị, hài hiểu lầm) với dàn ý cả bộ và sửa từng cảnh.</p>
+        <div class="tags"><span class="tag">Dọc &amp; Ngang</span><span class="tag">1–20 phút</span><span class="tag">Nhiều tập</span></div>
+      </a>
+      <a class="the chinh" href="/ke-chuyen">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.6"/><path d="M12 8.5v6M7 11.5h10M12 14.5l-4 6M12 14.5l4 6"/></svg></div><h3>Kể chuyện người que</h3></div>
+        <p>Phim nền tranh, hai cuộc đời song song, sân khấu ẩn dụ, YouTube chuyện đời dài và tạo hàng loạt nhiều video.</p>
+        <div class="tags"><span class="tag">Dọc &amp; Ngang</span><span class="tag">Kho nền tự thêm</span><span class="tag">Tạo hàng loạt</span></div>
+      </a>
+      <a class="the chinh" href="/phim-hay">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></div><h3>Phim hay 2D</h3></div>
+        <p>Hoạt hình 2D nền tranh, hỗ trợ tải ảnh PNG để tạo thêm nhân vật riêng của kênh ngay trên web.</p>
+        <div class="tags"><span class="tag">Dọc &amp; Ngang</span><span class="tag">Thêm nhân vật PNG</span></div>
+      </a>
+      <div class="the the-mo" aria-label="Khu vực skill mở rộng">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3>Skill của bạn (sắp mở rộng)</h3></div>
+        <p>Khu vực dành sẵn để gắn thêm các skill mới (như Hoạt hình 2D Việt hoặc phong cách tách từ video mẫu của bạn).</p>
+        <div class="tags"><span class="tag xanh">Kiến trúc mở</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nhom">
+    <div class="nhom-dau">
+      <h2>Công cụ khác</h2>
+      <p class="mo">Dựng footage quay thật, giải thích 3D và bảng trắng vẽ tay</p>
+    </div>
+    <div class="luoi">
+      <a class="the" href="/dung-video">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.6L21 7.5v9l-5.5-3.1"/></svg></div><h3>Dựng video người thật</h3></div>
+        <p>AI Editor 7 kỹ năng trên trình duyệt: cắt lặng, phụ đề từng chữ, chèn B-roll, chỉnh màu &amp; học style từ video mẫu.</p>
+        <div class="tags"><span class="tag xanh">Xuất trên trình duyệt</span><span class="tag">7 skill</span></div>
+      </a>
+      <a class="the" href="/mo-xe">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3.6-8 3.6-8-3.6zM4 12l8 3.6 8-3.6M4 17.4L12 21l8-3.6"/></svg></div><h3>Mổ xẻ 3D</h3></div>
+        <p>Bung từng linh kiện đồ vật 3D kèm lời thuyết minh rồi ráp lại (điện thoại, quạt điện…).</p>
+        <div class="tags"><span class="tag do">Dọc 9:16</span><span class="tag">WebGL 3D</span></div>
+      </a>
+      <a class="the" href="/ve-tay">
+        <div class="the-dau"><div class="the-ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.5L16 4.7a1.8 1.8 0 0 1 2.6 0l.7.7a1.8 1.8 0 0 1 0 2.6L8.5 18.8zM14 7l3 3"/></svg></div><h3>Vẽ tay bảng trắng</h3></div>
+        <p>Bàn tay vẽ từng nét trên bảng giấy, camera lia theo lời đọc, kèm kho hình vẽ tay riêng.</p>
+        <div class="tags"><span class="tag do">Dọc 9:16</span><span class="tag">Kho hình vẽ tay</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="ganday">
+    <div class="nhom-dau" style="margin-bottom:4px">
+      <h2 style="font-size:18px;margin:0">Video mới dựng gần đây</h2>
+      <a href="/tai-nguyen" style="font-size:14px;font-weight:700;color:var(--do);text-decoration:none">Quản lý giọng &amp; nhạc →</a>
+    </div>
+    <div id="gd"><p class="mo" style="margin:8px 0 0">Đang tải danh sách…</p></div>
+  </section>
+</main>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+async function api(p,b){
+  const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{})
+  const d=await r.json().catch(()=>({}))
+  if(r.status===401&&p!=='/api/login'){$('login').hidden=false;$('app').hidden=true;throw Error('Cần đăng nhập')}
+  if(!r.ok)throw Error(d.error||'Lỗi '+r.status)
+  return d
+}
+$('lf').onsubmit=async e=>{
+  e.preventDefault();$('pwE').textContent=''
+  try{await api('/api/login',{pw:$('pw').value});location.reload()}
+  catch(x){$('pwE').textContent=x.message}
+}
+async function start(){
+  let me;try{me=await api('/api/me')}catch{return}
+  $('login').hidden=true;$('app').hidden=false
+  const kenh=localStorage.getItem('xtv_kenh')||''
+  $('tt').innerHTML=[
+    `<span class="badge"><i></i>Cloudflare AI: ${me.ai?'Sẵn sàng':'Chưa bật'}</span>`,
+    `<span class="badge ${me.claude?'':'tat'}"><i></i>Claude API: ${me.claude?'Đã gắn':'Chưa gắn (không bắt buộc)'}</span>`,
+    `<span class="badge ${me.link?'':'tat'}"><i></i>Lấy lời link: ${me.link?'Đã gắn':'Chưa gắn'}</span>`,
+    kenh?`<span class="badge"><i></i>Kênh: ${esc(kenh)}</span>`:''
+  ].join('')
+  try{
+    const {items}=await api('/api/gan-day')
+    if(!items||!items.length){$('gd').innerHTML='<p class="mo" style="margin:8px 0 0">Chưa có video nào được dựng gần đây. Chọn một công cụ ở trên để bắt đầu!</p>';return}
+    $('gd').innerHTML='<div class="ds-phim">'+items.slice(0,12).map(it=>`<div class="item">
+      <img src="${esc(it.bia)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div class="thongtin">
+        <b>${esc(it.title||it.id)}</b>
+        <small>${esc(it.loai)} · ${Math.round(it.seconds||0)} giây · ${new Date(it.at).toLocaleString('vi-VN')}</small>
+        <div class="hang">
+          <a class="xem" href="${esc(it.xem)}">Xem</a>
+          <a href="${esc(it.tai)}">Tải về</a>
+          <a href="${esc(it.trang)}">Mở xưởng</a>
+        </div>
+      </div>
+    </div>`).join('')+'</div>'
+  }catch(e){$('gd').innerHTML='<p class="mo" style="margin:8px 0 0">Chưa tải được danh sách video gần đây.</p>'}
+}
+start()
+})()
+</script>
+</body></html>

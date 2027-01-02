@@ -7,7 +7,7 @@ const SKILL={
  motion:{ten:'Motion Graphics',mo:'Tiêu đề, con số, bảng ý, bản đồ 3D.',bat:true,nhieu:1},
  color:{ten:'Cinematic Color',mo:'Cân sáng theo mặt, khử nhiễu, làm nét, giữ màu da.',bat:true},
  sound:{ten:'Sound Design',mo:'Khử ồn, cân âm lượng, nhạc nền tự nhỏ khi nói.',bat:true,on:.5,nhac:'nhe_nhang'}}
-const STYLE_GOC=()=>({ten:'ANH TOAN VIDEO STYLE',v:1,
+const STYLE_GOC=()=>({ten:'PHONG CÁCH DỰNG VIDEO',v:1,
  sub_kieu:{font:'Be Vietnam Pro',co:66,dam:800,mau:'#ffffff',khoa:'#ffd93b',vien:.2,mauvien:'#000000',y:.7,hieu:'sang',hoa:false,nen:false},
  mau:{sang:0,tuong:.06,bao:.06,phoi:0,net:.25,nhiet:0,nhieu:.35,sau:.2,mat:.18},am:{giong:1,nhac:.2,duck:.55,ro:.5,sfx:.45,dich:-14},
  zoom:{muc:.1},broll:{dai:3.2,kieu:'day',vao:'mo'},chuyen:'zoom',nhat_ky:[],hoc:{}})
